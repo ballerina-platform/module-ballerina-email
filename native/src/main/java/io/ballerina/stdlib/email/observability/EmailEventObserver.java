@@ -199,22 +199,29 @@ public final class EmailEventObserver {
                 (System.nanoTime() - startNanos) / 1_000_000_000.0);
     }
 
-    public void backlog(String folder, int remaining, Date oldestRemaining, Instant readStart) {
-        if (!enabled) {
+    // Synchronized with closed(), so a read that ends after the close cannot bring back the series it removed
+    public synchronized void backlog(String folder, int remaining, Date oldestRemaining, Instant readStart) {
+        if (!enabled || linkState == LinkState.CLOSED) {
             return;
         }
         double age = backlog(folder, remaining, oldestRemaining == null ? null : oldestRemaining.toInstant(),
                 readStart, Instant.now());
+        if (!isTracked(folder)) {
+            return;
+        }
         EmailMetricsUtil.reportBacklog(destinationContext(folder), Math.max(0, remaining));
         EmailMetricsUtil.reportBacklogAge(folderContext(folder), age);
     }
 
     // The cursor did not move, so its age keeps growing while reads fail
-    public void readFailed(String folder) {
-        if (!enabled) {
+    public synchronized void readFailed(String folder) {
+        if (!enabled || linkState == LinkState.CLOSED) {
             return;
         }
         track(folder, null);
+        if (!isTracked(folder)) {
+            return;
+        }
         EmailMetricsUtil.reportBacklogAge(folderContext(folder), backlogAge(folder, Instant.now()));
     }
 
@@ -226,6 +233,11 @@ public final class EmailEventObserver {
 
     double backlogAge(String folder, Instant now) {
         return secondsBetween(pendingSince.getOrDefault(folder, createdAt), now);
+    }
+
+    // A folder past the limit gets no series, as closed() removes only the tracked ones
+    boolean isTracked(String folder) {
+        return pendingSince.containsKey(folder);
     }
 
     // A null time keeps the folder's cursor, or starts it at the observer's creation

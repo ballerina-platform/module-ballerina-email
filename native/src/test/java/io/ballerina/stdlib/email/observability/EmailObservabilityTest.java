@@ -141,6 +141,34 @@ public class EmailObservabilityTest {
     }
 
     @Test
+    public void testNoBacklogAfterClose() {
+        EmailEventObserver observer = listener();
+        observer.closed();
+        // A read that ends after the close
+        Instant arrived = Instant.parse("2000-01-01T00:00:00Z");
+        observer.backlog("INBOX", 1, Date.from(arrived), arrived);
+        observer.readFailed("Archive");
+        Assert.assertFalse(observer.isTracked("INBOX"));
+        Assert.assertFalse(observer.isTracked("Archive"));
+    }
+
+    @Test
+    public void testTrackedFolderLimit() {
+        EmailEventObserver observer = listener();
+        Instant readStart = Instant.parse("2026-01-01T10:00:00Z");
+        for (int i = 0; i < EmailObservabilityConstants.MAX_TRACKED_FOLDERS; i++) {
+            observer.backlog("folder" + i, 0, null, readStart, readStart);
+        }
+        observer.backlog("INBOX", 1, Date.from(readStart), readStart);
+        observer.readFailed("Archive");
+        Assert.assertFalse(observer.isTracked("INBOX"));
+        Assert.assertFalse(observer.isTracked("Archive"));
+        // A folder already tracked is still reported
+        observer.readFailed("folder0");
+        Assert.assertTrue(observer.isTracked("folder0"));
+    }
+
+    @Test
     public void testCursorAgeWithUnknownArrival() {
         EmailEventObserver observer = listener();
         Instant readStart = Instant.parse("2026-01-01T10:00:00Z");

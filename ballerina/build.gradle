@@ -42,7 +42,15 @@ abstract class PatchBallerinaScriptsTask extends DefaultTask {
             if (binDir.exists()) {
                 binDir.eachFile { file ->
                     file.setExecutable(true)
-                    if (!file.name.endsWith('.bat') && !file.name.endsWith('.cmd')) {
+                    if (file.name.endsWith('.bat') || file.name.endsWith('.cmd')) {
+                        // bal.bat runs on the inherited JAVA_HOME, which can be an older JDK
+                        def lines = file.text.split('\n').toList()
+                        def echoOffIdx = lines.findIndexOf { it.trim().equalsIgnoreCase('@echo off') }
+                        if (echoOffIdx >= 0 && !lines.any { it.startsWith('set "JAVA_HOME=') }) {
+                            lines.add(echoOffIdx + 1, "set \"JAVA_HOME=${java25Home}\"")
+                            file.text = lines.join('\n') + '\n'
+                        }
+                    } else {
                         def original = file.text
                         def lines = original.split('\n').toList()
                         lines = lines.collect { it.replace('--sun-misc-unsafe-memory-access=allow', '').trim() }.findAll { !it.isEmpty() }

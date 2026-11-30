@@ -316,14 +316,18 @@ public class EmailAccessClient {
     }
 
     public static Object closeClient(BObject clientConnector) {
-        EmailEventObserver.of(clientConnector).closed();
         try {
             Store store = (Store) clientConnector.getNativeData(EmailConstants.PROPS_STORE);
             Folder folder = (Folder) clientConnector.getNativeData(EmailConstants.PROPS_FOLDER);
             if (folder.isOpen()) {
                 folder.close(false);
             }
-            store.close();
+            try {
+                store.close();
+            } finally {
+                // The store is closed even when close() throws
+                EmailEventObserver.of(clientConnector).closed();
+            }
         } catch (MessagingException e) {
             log.debug("Error while closing the client : ", e);
             return CommonUtil.getBallerinaError(EmailConstants.ERROR, e.getMessage());
