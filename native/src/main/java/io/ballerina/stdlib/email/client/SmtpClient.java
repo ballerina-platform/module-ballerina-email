@@ -18,10 +18,13 @@
 
 package io.ballerina.stdlib.email.client;
 
+import io.ballerina.runtime.api.Environment;
 import io.ballerina.runtime.api.values.BError;
 import io.ballerina.runtime.api.values.BMap;
 import io.ballerina.runtime.api.values.BObject;
 import io.ballerina.runtime.api.values.BString;
+import io.ballerina.stdlib.email.observability.EmailEventObserver;
+import io.ballerina.stdlib.email.observability.EmailObservabilityConstants;
 import io.ballerina.stdlib.email.util.CommonUtil;
 import io.ballerina.stdlib.email.util.EmailConstants;
 import io.ballerina.stdlib.email.util.SmtpUtil;
@@ -76,6 +79,7 @@ public class SmtpClient {
                 });
         clientEndpoint.addNativeData(EmailConstants.PROPS_SESSION, session);
         clientEndpoint.addNativeData(EmailConstants.PROPS_USERNAME.getValue(), username.getValue());
+        attachObserver(clientEndpoint, host, config);
         return null;
     }
 
@@ -84,7 +88,13 @@ public class SmtpClient {
         Properties properties = getPropertiesFromConfig(host.getValue(), config, false);
         Session session = Session.getInstance(properties);
         clientEndpoint.addNativeData(EmailConstants.PROPS_SESSION, session);
+        attachObserver(clientEndpoint, host, config);
         return null;
+    }
+
+    private static void attachObserver(BObject clientEndpoint, BString host, BMap<BString, Object> config) {
+        EmailEventObserver.attach(clientEndpoint, EmailObservabilityConstants.PROTOCOL_SMTP,
+                EmailObservabilityConstants.TYPE_CLIENT, host.getValue(), config.get(EmailConstants.PROPS_PORT));
     }
 
     public static Object initOAuth2SmtpClientEndpoint(BObject clientEndpoint, BString host, BString username,
@@ -94,6 +104,7 @@ public class SmtpClient {
         Session session = Session.getInstance(properties);
         clientEndpoint.addNativeData(EmailConstants.PROPS_SESSION, session);
         clientEndpoint.addNativeData(EmailConstants.PROPS_USERNAME.getValue(), username.getValue());
+        attachObserver(clientEndpoint, host, config);
         return null;
     }
 
@@ -108,19 +119,27 @@ public class SmtpClient {
     /**
      * Sends an email to an SMTP server.
      *
+     * @param env             Environment of the call
      * @param clientConnector Represents the SMTP Client class
      * @param message         Fields of an email
      * @return If an error occurs in the SMTP client, error
      */
-    public static Object sendMessage(BObject clientConnector, BMap<BString, Object> message) {
+    public static Object sendMessage(Environment env, BObject clientConnector, BMap<BString, Object> message) {
+        EmailEventObserver observer = EmailEventObserver.of(clientConnector);
+        observer.tagRuntimeCall(env, null);
+        MimeMessage mimeMessage = null;
         try {
             Session session = (Session) clientConnector.getNativeData(EmailConstants.PROPS_SESSION);
             String username = (String) clientConnector.getNativeData(EmailConstants.PROPS_USERNAME.getValue());
-            Transport.send(SmtpUtil.generateMessage(session, username, message));
+            mimeMessage = SmtpUtil.generateMessage(session, username, message);
+            Transport.send(mimeMessage);
+            published(observer, mimeMessage);
             return null;
         } catch (BError e) {
+            publishFailed(observer, mimeMessage);
             return e;
         } catch (SendFailedException e) {
+            publishFailed(observer, mimeMessage);
             Address[] invalid = e.getInvalidAddresses();
             String invalidAddresses = invalid == null ? "" : Arrays.stream(invalid)
                     .map(Address::toString)
@@ -128,22 +147,43 @@ public class SmtpClient {
             return CommonUtil.getBallerinaError(EmailConstants.ERROR,
                     SMTP_SEND_ERROR + e.getMessage() + " " + invalidAddresses);
         } catch (MessagingException | IOException e) {
+            publishFailed(observer, mimeMessage);
             log.debug(SMTP_SEND_ERROR, e);
             return CommonUtil.getBallerinaError(EmailConstants.ERROR, e.getMessage());
         }
     }
 
-    public static Object sendMessageWithOAuth2(BObject clientConnector, BMap<BString, Object> message,
-                                               BString accessToken) {
+    private static void published(EmailEventObserver observer, MimeMessage mimeMessage) {
+        observer.published(true, EmailEventObserver.encodedSizeOf(mimeMessage));
+    }
+
+    // A send that failed before the email was built had no event to count
+    private static void publishFailed(EmailEventObserver observer, MimeMessage mimeMessage) {
+        if (mimeMessage != null) {
+            observer.published(false, 0);
+        }
+    }
+
+    public static Object sendMessageWithOAuth2(Environment env, BObject clientConnector,
+                                               BMap<BString, Object> message, BString accessToken) {
+        EmailEventObserver observer = EmailEventObserver.of(clientConnector);
+        observer.tagRuntimeCall(env, null);
+        MimeMessage mimeMessage = null;
+        // Closing the transport can still fail after the send was counted
+        boolean reported = false;
         try {
             Session session = (Session) clientConnector.getNativeData(EmailConstants.PROPS_SESSION);
             String username = (String) clientConnector.getNativeData(EmailConstants.PROPS_USERNAME.getValue());
-            MimeMessage mimeMessage = SmtpUtil.generateMessage(session, username, message);
+            mimeMessage = SmtpUtil.generateMessage(session, username, message);
             Transport transport = session.getTransport();
             try {
                 transport.connect(null, username, accessToken.getValue());
                 transport.sendMessage(mimeMessage, mimeMessage.getAllRecipients());
+                published(observer, mimeMessage);
+                reported = true;
             } catch (SendFailedException e) {
+                publishFailed(observer, mimeMessage);
+                reported = true;
                 Address[] invalid = e.getInvalidAddresses();
                 String invalidAddresses = invalid == null ? "" : Arrays.stream(invalid)
                         .map(Address::toString)
@@ -155,8 +195,14 @@ public class SmtpClient {
             }
             return null;
         } catch (BError e) {
+            if (!reported) {
+                publishFailed(observer, mimeMessage);
+            }
             return e;
         } catch (MessagingException | IOException e) {
+            if (!reported) {
+                publishFailed(observer, mimeMessage);
+            }
             log.debug("Error while sending the message to SMTP server via OAuth2 : ", e);
             return CommonUtil.getBallerinaError(EmailConstants.ERROR, e.getMessage());
         }

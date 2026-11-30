@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Add event-integration metrics
+
 ### Changed
 
 - Move to Ballerina 2201.14.2 and Java 25
