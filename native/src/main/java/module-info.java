@@ -26,4 +26,5 @@ module io.ballerina.stdlib.email {
     requires java.mail;
     requires io.ballerina.stdlib.mime;
     requires io.ballerina.stdlib.io;
+    requires static io.opentelemetry.api;
 }

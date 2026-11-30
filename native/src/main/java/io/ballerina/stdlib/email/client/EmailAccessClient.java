@@ -25,8 +25,11 @@ import io.ballerina.runtime.api.values.BDecimal;
 import io.ballerina.runtime.api.values.BMap;
 import io.ballerina.runtime.api.values.BObject;
 import io.ballerina.runtime.api.values.BString;
+import io.ballerina.runtime.observability.ObserverContext;
+import io.ballerina.stdlib.email.observability.EmailDelivery;
 import io.ballerina.stdlib.email.observability.EmailEventObserver;
 import io.ballerina.stdlib.email.observability.EmailObservabilityConstants;
+import io.ballerina.stdlib.email.observability.EmailTracingUtil;
 import io.ballerina.stdlib.email.util.CommonUtil;
 import io.ballerina.stdlib.email.util.EmailAccessUtil;
 import io.ballerina.stdlib.email.util.EmailConstants;
@@ -176,8 +179,11 @@ public class EmailAccessClient {
      */
     public static Object readMessage(Environment env, BObject clientConnector, BString folderName,
                                      BDecimal timeout) {
-        EmailEventObserver.of(clientConnector).tagRuntimeCall(env, folderName.getValue());
-        return readMessageWithTimeout(clientConnector, folderName, timeout);
+        ObserverContext observerContext = EmailTracingUtil.startCall(env, EmailEventObserver.of(clientConnector),
+                folderName.getValue());
+        Object message = readMessageWithTimeout(clientConnector, folderName, timeout);
+        EmailTracingUtil.traceReceive(observerContext, message);
+        return message;
     }
 
     public static Object pollMessage(BObject clientConnector, String folderName) {
@@ -262,6 +268,7 @@ public class EmailAccessClient {
                 Message[] messages = folder.search(UNSEEN_FLAG);
                 if (messages.length > 0) {
                     mapValue = EmailAccessUtil.getMapValue(messages[0]);
+                    EmailDelivery.attach(messages[0], folder, mapValue);
                     read = true;
                     observer.received(folderName.getValue(), messages[0]);
                     Flags flags = new Flags();
@@ -304,7 +311,7 @@ public class EmailAccessClient {
     }
 
     public static Object close(Environment env, BObject clientConnector) {
-        EmailEventObserver.of(clientConnector).tagRuntimeCall(env, null);
+        EmailTracingUtil.startCall(env, EmailEventObserver.of(clientConnector), null);
         return closeClient(clientConnector);
     }
 

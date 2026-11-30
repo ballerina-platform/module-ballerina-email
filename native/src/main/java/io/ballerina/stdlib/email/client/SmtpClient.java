@@ -23,8 +23,10 @@ import io.ballerina.runtime.api.values.BError;
 import io.ballerina.runtime.api.values.BMap;
 import io.ballerina.runtime.api.values.BObject;
 import io.ballerina.runtime.api.values.BString;
+import io.ballerina.runtime.observability.ObserverContext;
 import io.ballerina.stdlib.email.observability.EmailEventObserver;
 import io.ballerina.stdlib.email.observability.EmailObservabilityConstants;
+import io.ballerina.stdlib.email.observability.EmailTracingUtil;
 import io.ballerina.stdlib.email.util.CommonUtil;
 import io.ballerina.stdlib.email.util.EmailConstants;
 import io.ballerina.stdlib.email.util.SmtpUtil;
@@ -126,14 +128,15 @@ public class SmtpClient {
      */
     public static Object sendMessage(Environment env, BObject clientConnector, BMap<BString, Object> message) {
         EmailEventObserver observer = EmailEventObserver.of(clientConnector);
-        observer.tagRuntimeCall(env, null);
+        ObserverContext observerContext = EmailTracingUtil.startCall(env, observer, null);
         MimeMessage mimeMessage = null;
         try {
             Session session = (Session) clientConnector.getNativeData(EmailConstants.PROPS_SESSION);
             String username = (String) clientConnector.getNativeData(EmailConstants.PROPS_USERNAME.getValue());
             mimeMessage = SmtpUtil.generateMessage(session, username, message);
+            EmailTracingUtil.injectTraceContext(observerContext, mimeMessage);
             Transport.send(mimeMessage);
-            published(observer, mimeMessage);
+            published(observer, observerContext, mimeMessage);
             return null;
         } catch (BError e) {
             publishFailed(observer, mimeMessage);
@@ -153,8 +156,11 @@ public class SmtpClient {
         }
     }
 
-    private static void published(EmailEventObserver observer, MimeMessage mimeMessage) {
-        observer.published(true, EmailEventObserver.encodedSizeOf(mimeMessage));
+    private static void published(EmailEventObserver observer, ObserverContext observerContext,
+                                  MimeMessage mimeMessage) {
+        long size = EmailTracingUtil.sizeOf(mimeMessage);
+        observer.published(true, size);
+        EmailTracingUtil.tracePublish(observerContext, size);
     }
 
     // A send that failed before the email was built had no event to count
@@ -167,7 +173,7 @@ public class SmtpClient {
     public static Object sendMessageWithOAuth2(Environment env, BObject clientConnector,
                                                BMap<BString, Object> message, BString accessToken) {
         EmailEventObserver observer = EmailEventObserver.of(clientConnector);
-        observer.tagRuntimeCall(env, null);
+        ObserverContext observerContext = EmailTracingUtil.startCall(env, observer, null);
         MimeMessage mimeMessage = null;
         // Closing the transport can still fail after the send was counted
         boolean reported = false;
@@ -175,11 +181,12 @@ public class SmtpClient {
             Session session = (Session) clientConnector.getNativeData(EmailConstants.PROPS_SESSION);
             String username = (String) clientConnector.getNativeData(EmailConstants.PROPS_USERNAME.getValue());
             mimeMessage = SmtpUtil.generateMessage(session, username, message);
+            EmailTracingUtil.injectTraceContext(observerContext, mimeMessage);
             Transport transport = session.getTransport();
             try {
                 transport.connect(null, username, accessToken.getValue());
                 transport.sendMessage(mimeMessage, mimeMessage.getAllRecipients());
-                published(observer, mimeMessage);
+                published(observer, observerContext, mimeMessage);
                 reported = true;
             } catch (SendFailedException e) {
                 publishFailed(observer, mimeMessage);

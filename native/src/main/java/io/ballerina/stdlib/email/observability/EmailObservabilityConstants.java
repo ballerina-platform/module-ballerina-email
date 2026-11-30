@@ -49,6 +49,7 @@ public final class EmailObservabilityConstants {
 
     static final String TAG_DESTINATION_TEMPLATE = "destination.template";
     static final String TAG_DESTINATION_KIND = "destination.kind";
+    static final String TAG_DESTINATION_NAME = "destination.name";
     static final String TAG_CONSUMER_GROUP = "consumer.group";
     static final String TAG_DESTINATION_PARTITION = "destination.partition";
 
@@ -61,6 +62,11 @@ public final class EmailObservabilityConstants {
     static final String TAG_LINK_KIND = "link.kind";
     static final String TAG_OPERATION_TYPE = "operation.type";
     static final String TAG_EVENT_BACKFILL = "event.backfill";
+
+    // Span-only tags
+    static final String TAG_EVENT_SIZE = "event.size";
+    static final String TAG_EVENT_POSITION = "event.position";
+    static final String TAG_EVENT_CREATED = "event.created";
 
     static final String NONE = "none";
     static final String OTHER_ERROR = "_OTHER";
@@ -97,6 +103,7 @@ public final class EmailObservabilityConstants {
     static final String LINK_CONNECTION = "connection";
     static final String OPERATION_POLL = "poll";
 
+    static final String TRACEPARENT = "traceparent";
     static final int MAX_TRACKED_FOLDERS = 100;
 
     private EmailObservabilityConstants() {

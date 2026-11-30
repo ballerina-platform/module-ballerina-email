@@ -26,7 +26,6 @@ import io.ballerina.runtime.observability.ObserveUtils;
 import io.ballerina.runtime.observability.ObserverContext;
 
 import java.io.EOFException;
-import java.io.OutputStream;
 import java.net.SocketException;
 import java.net.SocketTimeoutException;
 import java.net.UnknownHostException;
@@ -40,7 +39,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import javax.mail.FolderClosedException;
 import javax.mail.Message;
 import javax.mail.StoreClosedException;
-import javax.mail.internet.MimeMessage;
 
 import static io.ballerina.stdlib.email.observability.EmailObservabilityConstants.NONE;
 
@@ -323,7 +321,7 @@ public final class EmailEventObserver {
         }
     }
 
-    public ObserverContext tagRuntimeCall(Environment env, String folder) {
+    ObserverContext tagRuntimeCall(Environment env, String folder) {
         if (!ObserveUtils.isObservabilityEnabled()) {
             return null;
         }
@@ -333,31 +331,6 @@ public final class EmailEventObserver {
             return context;
         } catch (Throwable t) {
             return null;
-        }
-    }
-
-    // The runtime tags its metrics of the handler run with this context
-    public ObserverContext createHandlerContext(String handlerName, String folder) {
-        if (!ObserveUtils.isObservabilityEnabled()) {
-            return null;
-        }
-        ObserverContext context = new ObserverContext();
-        tagRuntimeContext(context, folder);
-        context.addTag(EmailObservabilityConstants.TAG_HANDLER_NAME, handlerName);
-        return context;
-    }
-
-    // Encodes the email again, so only when metrics are on
-    public static long encodedSizeOf(MimeMessage message) {
-        if (message == null || !ObserveUtils.isMetricsEnabled()) {
-            return -1;
-        }
-        try {
-            CountingOutputStream counter = new CountingOutputStream();
-            message.writeTo(counter);
-            return counter.count;
-        } catch (Throwable t) {
-            return -1;
         }
     }
 
@@ -412,20 +385,5 @@ public final class EmailEventObserver {
             return value > 0 ? String.valueOf(value) : NONE;
         }
         return port == null ? NONE : String.valueOf(port);
-    }
-
-    private static final class CountingOutputStream extends OutputStream {
-
-        private long count;
-
-        @Override
-        public void write(int b) {
-            count++;
-        }
-
-        @Override
-        public void write(byte[] b, int off, int len) {
-            count += len;
-        }
     }
 }

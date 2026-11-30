@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Added
 
-- Add event-integration metrics
+- Add event-integration metrics and tracing, with the trace context carried in email headers
 
 ### Changed
 

@@ -18,20 +18,28 @@
 
 package io.ballerina.stdlib.email.observability;
 
+import io.ballerina.runtime.observability.ObservabilityConstants;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import java.net.ConnectException;
 import java.net.SocketException;
 import java.time.Instant;
+import java.util.Date;
+import java.util.Map;
+import java.util.Properties;
 
 import javax.mail.MessagingException;
+import javax.mail.Session;
 import javax.mail.StoreClosedException;
+import javax.mail.internet.MimeMessage;
 
 /**
  * Tests the parts of the email observability that do not need a mail server.
  */
 public class EmailObservabilityTest {
+
+    private static final String TRACEPARENT = "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01";
 
     private static EmailEventObserver listener() {
         return new EmailEventObserver(true, EmailObservabilityConstants.PROTOCOL_IMAP,
@@ -142,6 +150,71 @@ public class EmailObservabilityTest {
     }
 
     @Test
+    public void testTraceHeaders() {
+        Assert.assertTrue(EmailDelivery.traceHeadersOf(null, "a=b", "k=v").isEmpty());
+        Map<String, String> traceContext = EmailDelivery.traceHeadersOf(" " + TRACEPARENT + " ", "vendor=1", null);
+        Assert.assertEquals(traceContext.get("traceparent"), TRACEPARENT);
+        Assert.assertEquals(traceContext.get("tracestate"), "vendor=1");
+        Assert.assertFalse(traceContext.containsKey("baggage"));
+    }
+
+    @Test
+    public void testDeliveryOfEmail() throws Exception {
+        MimeMessage message = new MimeMessage(Session.getInstance(new Properties()));
+        message.setHeader("traceparent", TRACEPARENT);
+        message.setHeader("Baggage", "user=1");
+        message.setHeader("Message-ID", "<1234@example.com>");
+        message.setSentDate(new Date(1767261600000L));
+        message.setText("hello");
+        EmailDelivery delivery = EmailDelivery.of(message, null);
+        Assert.assertEquals(delivery.getTraceContext().get("traceparent"), TRACEPARENT);
+        // Header names are case-insensitive
+        Assert.assertEquals(delivery.getTraceContext().get("baggage"), "user=1");
+        // The Message-ID can carry a user name, so it is never a tag
+        Assert.assertFalse(delivery.getSpanTags().containsKey("event.id"));
+        Assert.assertEquals(delivery.getSpanTags().get("event.created"), "1767261600000");
+        Assert.assertTrue(delivery.linkAttributes().isEmpty());
+        Assert.assertNull(delivery.getFolder());
+    }
+
+    @Test
+    public void testDeliveryOfEmailWithoutTraceContext() throws Exception {
+        MimeMessage message = new MimeMessage(Session.getInstance(new Properties()));
+        message.setText("hello");
+        EmailDelivery delivery = EmailDelivery.of(message, null);
+        Assert.assertTrue(delivery.getTraceContext().isEmpty());
+        Assert.assertFalse(delivery.getSpanTags().containsKey("event.id"));
+    }
+
+    @Test
+    public void testHandlerContextCarriesTraceContext() throws Exception {
+        MimeMessage message = new MimeMessage(Session.getInstance(new Properties()));
+        message.setHeader("traceparent", TRACEPARENT);
+        message.setText("hello");
+        EmailDeliveryObserverContext context = new EmailDeliveryObserverContext(listener(),
+                EmailDelivery.of(message, null));
+        Object traceProperties = context.getProperty(ObservabilityConstants.PROPERTY_TRACE_PROPERTIES);
+        Assert.assertTrue(traceProperties instanceof Map);
+        Assert.assertEquals(((Map<?, ?>) traceProperties).get("traceparent"), TRACEPARENT);
+    }
+
+    @Test
+    public void testHandlerContextWithoutDelivery() {
+        EmailDeliveryObserverContext context = new EmailDeliveryObserverContext(listener(), null);
+        Assert.assertNull(context.getProperty(ObservabilityConstants.PROPERTY_TRACE_PROPERTIES));
+    }
+
+    @Test
+    public void testStandardSpanTags() {
+        Map<String, String> tags = EmailTracingUtil.standardSpanTags(listener(), "INBOX");
+        Assert.assertEquals(tags.get("server.address"), "imap.example.com");
+        Assert.assertEquals(tags.get("destination.name"), "INBOX");
+        Assert.assertEquals(tags.get("destination.kind"), "queue");
+        Assert.assertEquals(tags.get("event.type"), "message");
+        Assert.assertFalse(EmailTracingUtil.standardSpanTags(listener(), null).containsKey("destination.name"));
+    }
+
+    @Test
     public void testDisabledObserver() {
         EmailEventObserver observer = EmailEventObserver.of(null);
         // Records nothing and never fails
@@ -153,6 +226,6 @@ public class EmailObservabilityTest {
         observer.linkState(true);
         Assert.assertFalse(observer.isLinkUp());
         Assert.assertNull(observer.arrivalOf(null));
-        Assert.assertEquals(EmailEventObserver.encodedSizeOf(null), -1);
+        Assert.assertEquals(EmailTracingUtil.sizeOf(null), -1);
     }
 }

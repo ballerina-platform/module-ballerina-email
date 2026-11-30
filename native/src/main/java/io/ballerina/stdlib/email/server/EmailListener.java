@@ -27,6 +27,7 @@ import io.ballerina.runtime.api.values.BObject;
 import io.ballerina.runtime.observability.ObservabilityConstants;
 import io.ballerina.runtime.observability.ObserverContext;
 import io.ballerina.stdlib.email.observability.EmailEventObserver;
+import io.ballerina.stdlib.email.observability.EmailTracingUtil;
 import io.ballerina.stdlib.email.util.EmailConstants;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -137,12 +138,13 @@ public class EmailListener {
     private void callMethod(BObject service, String methodName, Object args) {
         ObjectType serviceType = (ObjectType) TypeUtils.getReferredType(TypeUtils.getType(service));
         boolean isConcurrentSafe = serviceType.isIsolated() && serviceType.isIsolated(methodName);
-        runtime.callMethod(service, methodName, new StrandMetadata(isConcurrentSafe, properties(methodName)), args);
+        runtime.callMethod(service, methodName, new StrandMetadata(isConcurrentSafe, properties(methodName, args)),
+                args);
     }
 
-    private Map<String, Object> properties(String methodName) {
-        ObserverContext observerContext = observer.createHandlerContext(methodName,
-                EmailConstants.DEFAULT_STORE_LOCATION);
+    private Map<String, Object> properties(String methodName, Object args) {
+        ObserverContext observerContext = EmailTracingUtil.createHandlerContext(observer,
+                ON_MESSAGE.equals(methodName) ? args : null, methodName, EmailConstants.DEFAULT_STORE_LOCATION);
         if (observerContext == null) {
             return null;
         }
