@@ -66,16 +66,16 @@ public class EmailConsumer {
             client = ValueCreator.createObjectValue(EmailUtils.getEmailPackage(), EmailConstants.IMAP_CLIENT,
                                                        StringUtils.fromString(host), StringUtils.fromString(username),
                                                        StringUtils.fromString(password), protocolConfig);
-            EmailAccessClient.initImapClientEndpoint(client, StringUtils.fromString(host),
-                                                     StringUtils.fromString(username),
-                                                     StringUtils.fromString(password), protocolConfig);
+            EmailAccessClient.initListenerClient(client, true, StringUtils.fromString(host),
+                                                 StringUtils.fromString(username),
+                                                 StringUtils.fromString(password), protocolConfig);
         } else if (protocol.equals(EmailConstants.POP)) {
             client = ValueCreator.createObjectValue(EmailUtils.getEmailPackage(), EmailConstants.POP_CLIENT,
                                                        StringUtils.fromString(host), StringUtils.fromString(username),
                                                        StringUtils.fromString(password), protocolConfig);
-            EmailAccessClient.initPopClientEndpoint(client, StringUtils.fromString(host),
-                                                    StringUtils.fromString(username),
-                                                    StringUtils.fromString(password), protocolConfig);
+            EmailAccessClient.initListenerClient(client, false, StringUtils.fromString(host),
+                                                 StringUtils.fromString(username),
+                                                 StringUtils.fromString(password), protocolConfig);
         } else {
             String errorMsg = "Protocol should either be 'IMAP' or 'POP'.";
             throw new EmailConnectorException(errorMsg);

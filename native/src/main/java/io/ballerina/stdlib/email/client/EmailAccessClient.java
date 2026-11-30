@@ -124,6 +124,25 @@ public class EmailAccessClient {
     }
 
     /**
+     * Reconnects the client a listener reads through and closes its earlier connection.
+     */
+    public static Object initListenerClient(BObject clientEndpoint, boolean imap, BString host, BString username,
+                                            BString password, BMap<BString, Object> config) {
+        Object previousStore = clientEndpoint.getNativeData(EmailConstants.PROPS_STORE);
+        Object result = imap ? initImapClientEndpoint(clientEndpoint, host, username, password, config)
+                : initPopClientEndpoint(clientEndpoint, host, username, password, config);
+        if (previousStore instanceof Store && previousStore != clientEndpoint.getNativeData(
+                EmailConstants.PROPS_STORE)) {
+            try {
+                ((Store) previousStore).close();
+            } catch (MessagingException e) {
+                log.debug("Error while closing the earlier store of the listener's client : ", e);
+            }
+        }
+        return result;
+    }
+
+    /**
      * Read emails from the server.
      * @param clientConnector Represents the POP or IMAP client class
      * @param folderName Name of the folder to read emails
