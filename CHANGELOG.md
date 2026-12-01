@@ -4,6 +4,20 @@ This file contains all the notable changes done to the Ballerina Email package t
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Add event-integration metrics and tracing, with the trace context carried in email headers
+
+### Changed
+
+- Move to Ballerina 2201.14.2 and Java 25
+
+### Fixed
+
+- Close the extra mail store connection a listener opened when it started
+
 ## [2.14.2] - 2026-10-16
 ### Changed
 

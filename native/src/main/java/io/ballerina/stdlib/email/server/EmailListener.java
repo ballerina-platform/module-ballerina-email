@@ -24,6 +24,11 @@ import io.ballerina.runtime.api.types.ObjectType;
 import io.ballerina.runtime.api.utils.TypeUtils;
 import io.ballerina.runtime.api.values.BError;
 import io.ballerina.runtime.api.values.BObject;
+import io.ballerina.runtime.observability.ObservabilityConstants;
+import io.ballerina.runtime.observability.ObserverContext;
+import io.ballerina.stdlib.email.observability.EmailEventObserver;
+import io.ballerina.stdlib.email.observability.EmailTracingUtil;
+import io.ballerina.stdlib.email.util.EmailConstants;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -48,6 +53,8 @@ public class EmailListener {
 
     private Map<String, BObject> registeredServices = new HashMap<>();
 
+    private volatile EmailEventObserver observer = EmailEventObserver.of(null);
+
     /**
      * Constructor for listener class for email.
      * @param runtime Current Ballerina runtime
@@ -66,6 +73,7 @@ public class EmailListener {
             Object email = emailEvent.getEmailObject();
             if (runtime != null) {
                 Set<Map.Entry<String, BObject>> services = registeredServices.entrySet();
+                observer.dispatched(EmailConstants.DEFAULT_STORE_LOCATION, !services.isEmpty());
                 for (Map.Entry<String, BObject> service : services) {
                     callMethod(service.getValue(), ON_MESSAGE, email);
                 }
@@ -123,10 +131,26 @@ public class EmailListener {
         }
     }
 
+    protected void setObserver(EmailEventObserver observer) {
+        this.observer = observer;
+    }
+
     private void callMethod(BObject service, String methodName, Object args) {
         ObjectType serviceType = (ObjectType) TypeUtils.getReferredType(TypeUtils.getType(service));
         boolean isConcurrentSafe = serviceType.isIsolated() && serviceType.isIsolated(methodName);
-        runtime.callMethod(service, methodName, new StrandMetadata(isConcurrentSafe, null), args);
+        runtime.callMethod(service, methodName, new StrandMetadata(isConcurrentSafe, properties(methodName, args)),
+                args);
+    }
+
+    private Map<String, Object> properties(String methodName, Object args) {
+        ObserverContext observerContext = EmailTracingUtil.createHandlerContext(observer,
+                ON_MESSAGE.equals(methodName) ? args : null, methodName, EmailConstants.DEFAULT_STORE_LOCATION);
+        if (observerContext == null) {
+            return null;
+        }
+        Map<String, Object> properties = new HashMap<>();
+        properties.put(ObservabilityConstants.KEY_OBSERVER_CONTEXT, observerContext);
+        return properties;
     }
 
 }
