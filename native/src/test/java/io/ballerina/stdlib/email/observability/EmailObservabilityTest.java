@@ -153,6 +153,23 @@ public class EmailObservabilityTest {
     }
 
     @Test
+    public void testSharedBacklogKeptUntilLastClose() {
+        EmailEventObserver first = new EmailEventObserver(true, EmailObservabilityConstants.PROTOCOL_IMAP,
+                EmailObservabilityConstants.TYPE_CLIENT, "shared.example.com", 993L);
+        EmailEventObserver second = new EmailEventObserver(true, EmailObservabilityConstants.PROTOCOL_IMAP,
+                EmailObservabilityConstants.TYPE_CLIENT, "Shared.Example.com", 993L);
+        Instant readStart = Instant.parse("2026-01-01T10:00:00Z");
+        first.backlog("INBOX", 0, null, readStart, readStart);
+        first.backlog("INBOX", 1, readStart, readStart, readStart);
+        second.readFailed("INBOX");
+        Assert.assertEquals(second.backlogOwners("INBOX"), 2);
+        first.closed();
+        Assert.assertEquals(second.backlogOwners("INBOX"), 1);
+        second.closed();
+        Assert.assertEquals(second.backlogOwners("INBOX"), 0);
+    }
+
+    @Test
     public void testTrackedFolderLimit() {
         EmailEventObserver observer = listener();
         Instant readStart = Instant.parse("2026-01-01T10:00:00Z");

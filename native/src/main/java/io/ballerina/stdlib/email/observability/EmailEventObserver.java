@@ -32,6 +32,7 @@ import java.net.UnknownHostException;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -53,6 +54,10 @@ public final class EmailEventObserver {
     private static final String NATIVE_DATA_KEY = "EmailEventObserver";
     private static final EmailEventObserver DISABLED = new EmailEventObserver(false,
             EmailObservabilityConstants.PROTOCOL_SMTP, EmailObservabilityConstants.TYPE_CLIENT, null, null);
+
+    // Clients with the same server and folder share the backlog series, so only the last one to close removes them
+    private static final Object BACKLOG_OWNERS_LOCK = new Object();
+    private static final Map<String, Integer> BACKLOG_OWNERS = new HashMap<>();
 
     private enum LinkState { NEW, UP, DOWN, CLOSED }
 
@@ -246,11 +251,32 @@ public final class EmailEventObserver {
                 && !pendingSince.containsKey(folder)) {
             return;
         }
-        if (since == null) {
-            pendingSince.putIfAbsent(folder, createdAt);
-        } else {
-            pendingSince.put(folder, since);
+        Instant previous = since == null ? pendingSince.putIfAbsent(folder, createdAt)
+                : pendingSince.put(folder, since);
+        if (previous == null && enabled) {
+            synchronized (BACKLOG_OWNERS_LOCK) {
+                BACKLOG_OWNERS.merge(backlogKey(folder), 1, Integer::sum);
+            }
         }
+    }
+
+    // Returns whether this was the last owner of the folder's backlog series
+    private boolean releaseBacklog(String folder) {
+        synchronized (BACKLOG_OWNERS_LOCK) {
+            Integer owners = BACKLOG_OWNERS.computeIfPresent(backlogKey(folder),
+                    (key, count) -> count > 1 ? count - 1 : null);
+            return owners == null;
+        }
+    }
+
+    int backlogOwners(String folder) {
+        synchronized (BACKLOG_OWNERS_LOCK) {
+            return BACKLOG_OWNERS.getOrDefault(backlogKey(folder), 0);
+        }
+    }
+
+    private String backlogKey(String folder) {
+        return String.join("|", protocol, type, serverAddress, serverPort, folder);
     }
 
     private static double secondsBetween(Instant from, Instant to) {
@@ -285,7 +311,9 @@ public final class EmailEventObserver {
         }
         linkState = LinkState.CLOSED;
         for (String folder : pendingSince.keySet()) {
-            EmailMetricsUtil.removeBacklog(destinationContext(folder), folderContext(folder));
+            if (releaseBacklog(folder)) {
+                EmailMetricsUtil.removeBacklog(destinationContext(folder), folderContext(folder));
+            }
         }
         pendingSince.clear();
     }

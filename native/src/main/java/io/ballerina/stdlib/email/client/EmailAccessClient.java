@@ -322,11 +322,15 @@ public class EmailAccessClient {
             if (folder.isOpen()) {
                 folder.close(false);
             }
+            boolean storeClosed = false;
             try {
                 store.close();
+                storeClosed = true;
             } finally {
-                // The store is closed even when close() throws
-                EmailEventObserver.of(clientConnector).closed();
+                // A store that stays connected after a failed close keeps its link
+                if (storeClosed || !store.isConnected()) {
+                    EmailEventObserver.of(clientConnector).closed();
+                }
             }
         } catch (MessagingException e) {
             log.debug("Error while closing the client : ", e);
