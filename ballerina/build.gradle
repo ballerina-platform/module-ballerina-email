@@ -102,6 +102,12 @@ ballerina {
     platform = 'java25'
 }
 
+// The mock tracer cannot return spans in a GraalVM native image, so the tests that read spans are left out there
+if (project.hasProperty('balGraalVMTest')) {
+    def disabledGroups = [project.findProperty('disable'), 'observability-spans'].findAll { it }.join(',')
+    project.ext.set('disable', disabledGroups)
+}
+
 configurations {
     externalJars
 }
