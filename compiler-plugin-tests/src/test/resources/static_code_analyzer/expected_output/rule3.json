@@ -51,7 +51,7 @@
     "rule": {
       "id": "ballerina/email:3",
       "numericId": 3,
-      "name": "Avoid falling back to cleartext when TLS is unavailable",
+      "name": "Email clients should not fall back to plaintext when TLS is unavailable",
       "description": "An email client falls back to plaintext whenever the mail server does not advertise STARTTLS.",
       "details": "Opportunistic TLS upgrades the connection only when the server advertises STARTTLS and continues in plaintext otherwise, so whether the credentials are encrypted is decided by the server's greeting. An attacker positioned on the network can strip that advertisement to force the client into plaintext with nothing to indicate a downgrade occurred.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-3",
@@ -138,7 +138,7 @@
     "rule": {
       "id": "ballerina/email:3",
       "numericId": 3,
-      "name": "Avoid falling back to cleartext when TLS is unavailable",
+      "name": "Email clients should not fall back to plaintext when TLS is unavailable",
       "description": "An email client falls back to plaintext whenever the mail server does not advertise STARTTLS.",
       "details": "Opportunistic TLS upgrades the connection only when the server advertises STARTTLS and continues in plaintext otherwise, so whether the credentials are encrypted is decided by the server's greeting. An attacker positioned on the network can strip that advertisement to force the client into plaintext with nothing to indicate a downgrade occurred.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-3",
@@ -263,7 +263,7 @@
     "rule": {
       "id": "ballerina/email:3",
       "numericId": 3,
-      "name": "Avoid falling back to cleartext when TLS is unavailable",
+      "name": "Email clients should not fall back to plaintext when TLS is unavailable",
       "description": "An email client falls back to plaintext whenever the mail server does not advertise STARTTLS.",
       "details": "Opportunistic TLS upgrades the connection only when the server advertises STARTTLS and continues in plaintext otherwise, so whether the credentials are encrypted is decided by the server's greeting. An attacker positioned on the network can strip that advertisement to force the client into plaintext with nothing to indicate a downgrade occurred.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-3",
@@ -350,7 +350,7 @@
     "rule": {
       "id": "ballerina/email:3",
       "numericId": 3,
-      "name": "Avoid falling back to cleartext when TLS is unavailable",
+      "name": "Email clients should not fall back to plaintext when TLS is unavailable",
       "description": "An email client falls back to plaintext whenever the mail server does not advertise STARTTLS.",
       "details": "Opportunistic TLS upgrades the connection only when the server advertises STARTTLS and continues in plaintext otherwise, so whether the credentials are encrypted is decided by the server's greeting. An attacker positioned on the network can strip that advertisement to force the client into plaintext with nothing to indicate a downgrade occurred.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-3",

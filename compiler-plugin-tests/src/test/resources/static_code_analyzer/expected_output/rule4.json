@@ -51,7 +51,7 @@
     "rule": {
       "id": "ballerina/email:4",
       "numericId": 4,
-      "name": "Avoid using weak TLS protocol versions",
+      "name": "Weak TLS protocol versions should not be allowed",
       "description": "An email client names a withdrawn or broken TLS or SSL protocol version as an allowed protocol.",
       "details": "TLS 1.0 and TLS 1.1 rely on MD5 and SHA-1 in the handshake and lack modern cipher suites, leaving them open to downgrade and padding-oracle attacks, and SSL 3.0 is broken outright. Naming any of them pins the connection to a protocol version a current server should refuse.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-4",
@@ -100,7 +100,7 @@
     "rule": {
       "id": "ballerina/email:4",
       "numericId": 4,
-      "name": "Avoid using weak TLS protocol versions",
+      "name": "Weak TLS protocol versions should not be allowed",
       "description": "An email client names a withdrawn or broken TLS or SSL protocol version as an allowed protocol.",
       "details": "TLS 1.0 and TLS 1.1 rely on MD5 and SHA-1 in the handshake and lack modern cipher suites, leaving them open to downgrade and padding-oracle attacks, and SSL 3.0 is broken outright. Naming any of them pins the connection to a protocol version a current server should refuse.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-4",
@@ -187,7 +187,7 @@
     "rule": {
       "id": "ballerina/email:4",
       "numericId": 4,
-      "name": "Avoid using weak TLS protocol versions",
+      "name": "Weak TLS protocol versions should not be allowed",
       "description": "An email client names a withdrawn or broken TLS or SSL protocol version as an allowed protocol.",
       "details": "TLS 1.0 and TLS 1.1 rely on MD5 and SHA-1 in the handshake and lack modern cipher suites, leaving them open to downgrade and padding-oracle attacks, and SSL 3.0 is broken outright. Naming any of them pins the connection to a protocol version a current server should refuse.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-4",
@@ -312,7 +312,7 @@
     "rule": {
       "id": "ballerina/email:4",
       "numericId": 4,
-      "name": "Avoid using weak TLS protocol versions",
+      "name": "Weak TLS protocol versions should not be allowed",
       "description": "An email client names a withdrawn or broken TLS or SSL protocol version as an allowed protocol.",
       "details": "TLS 1.0 and TLS 1.1 rely on MD5 and SHA-1 in the handshake and lack modern cipher suites, leaving them open to downgrade and padding-oracle attacks, and SSL 3.0 is broken outright. Naming any of them pins the connection to a protocol version a current server should refuse.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-4",
@@ -437,7 +437,7 @@
     "rule": {
       "id": "ballerina/email:4",
       "numericId": 4,
-      "name": "Avoid using weak TLS protocol versions",
+      "name": "Weak TLS protocol versions should not be allowed",
       "description": "An email client names a withdrawn or broken TLS or SSL protocol version as an allowed protocol.",
       "details": "TLS 1.0 and TLS 1.1 rely on MD5 and SHA-1 in the handshake and lack modern cipher suites, leaving them open to downgrade and padding-oracle attacks, and SSL 3.0 is broken outright. Naming any of them pins the connection to a protocol version a current server should refuse.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-4",

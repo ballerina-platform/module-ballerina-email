@@ -51,7 +51,7 @@
     "rule": {
       "id": "ballerina/email:4",
       "numericId": 4,
-      "name": "Avoid using weak TLS protocol versions",
+      "name": "Weak TLS protocol versions should not be allowed",
       "description": "An email client names a withdrawn or broken TLS or SSL protocol version as an allowed protocol.",
       "details": "TLS 1.0 and TLS 1.1 rely on MD5 and SHA-1 in the handshake and lack modern cipher suites, leaving them open to downgrade and padding-oracle attacks, and SSL 3.0 is broken outright. Naming any of them pins the connection to a protocol version a current server should refuse.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-4",
@@ -100,7 +100,7 @@
     "rule": {
       "id": "ballerina/email:1",
       "numericId": 1,
-      "name": "Avoid unverified server hostnames during SSL/TLS connections",
+      "name": "Mail server host names should be verified on TLS connections",
       "description": "An email client connects over TLS without verifying the server hostname.",
       "details": "With hostname verification disabled the client accepts a certificate issued for any host, so an attacker positioned on the network can present their own valid certificate and read or alter the connection.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-1",
@@ -187,7 +187,7 @@
     "rule": {
       "id": "ballerina/email:4",
       "numericId": 4,
-      "name": "Avoid using weak TLS protocol versions",
+      "name": "Weak TLS protocol versions should not be allowed",
       "description": "An email client names a withdrawn or broken TLS or SSL protocol version as an allowed protocol.",
       "details": "TLS 1.0 and TLS 1.1 rely on MD5 and SHA-1 in the handshake and lack modern cipher suites, leaving them open to downgrade and padding-oracle attacks, and SSL 3.0 is broken outright. Naming any of them pins the connection to a protocol version a current server should refuse.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-4",
@@ -236,7 +236,7 @@
     "rule": {
       "id": "ballerina/email:1",
       "numericId": 1,
-      "name": "Avoid unverified server hostnames during SSL/TLS connections",
+      "name": "Mail server host names should be verified on TLS connections",
       "description": "An email client connects over TLS without verifying the server hostname.",
       "details": "With hostname verification disabled the client accepts a certificate issued for any host, so an attacker positioned on the network can present their own valid certificate and read or alter the connection.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-1",
@@ -323,7 +323,7 @@
     "rule": {
       "id": "ballerina/email:4",
       "numericId": 4,
-      "name": "Avoid using weak TLS protocol versions",
+      "name": "Weak TLS protocol versions should not be allowed",
       "description": "An email client names a withdrawn or broken TLS or SSL protocol version as an allowed protocol.",
       "details": "TLS 1.0 and TLS 1.1 rely on MD5 and SHA-1 in the handshake and lack modern cipher suites, leaving them open to downgrade and padding-oracle attacks, and SSL 3.0 is broken outright. Naming any of them pins the connection to a protocol version a current server should refuse.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-4",
@@ -372,7 +372,7 @@
     "rule": {
       "id": "ballerina/email:1",
       "numericId": 1,
-      "name": "Avoid unverified server hostnames during SSL/TLS connections",
+      "name": "Mail server host names should be verified on TLS connections",
       "description": "An email client connects over TLS without verifying the server hostname.",
       "details": "With hostname verification disabled the client accepts a certificate issued for any host, so an attacker positioned on the network can present their own valid certificate and read or alter the connection.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-1",
@@ -459,7 +459,7 @@
     "rule": {
       "id": "ballerina/email:4",
       "numericId": 4,
-      "name": "Avoid using weak TLS protocol versions",
+      "name": "Weak TLS protocol versions should not be allowed",
       "description": "An email client names a withdrawn or broken TLS or SSL protocol version as an allowed protocol.",
       "details": "TLS 1.0 and TLS 1.1 rely on MD5 and SHA-1 in the handshake and lack modern cipher suites, leaving them open to downgrade and padding-oracle attacks, and SSL 3.0 is broken outright. Naming any of them pins the connection to a protocol version a current server should refuse.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-4",
@@ -508,7 +508,7 @@
     "rule": {
       "id": "ballerina/email:1",
       "numericId": 1,
-      "name": "Avoid unverified server hostnames during SSL/TLS connections",
+      "name": "Mail server host names should be verified on TLS connections",
       "description": "An email client connects over TLS without verifying the server hostname.",
       "details": "With hostname verification disabled the client accepts a certificate issued for any host, so an attacker positioned on the network can present their own valid certificate and read or alter the connection.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-1",
@@ -595,7 +595,7 @@
     "rule": {
       "id": "ballerina/email:4",
       "numericId": 4,
-      "name": "Avoid using weak TLS protocol versions",
+      "name": "Weak TLS protocol versions should not be allowed",
       "description": "An email client names a withdrawn or broken TLS or SSL protocol version as an allowed protocol.",
       "details": "TLS 1.0 and TLS 1.1 rely on MD5 and SHA-1 in the handshake and lack modern cipher suites, leaving them open to downgrade and padding-oracle attacks, and SSL 3.0 is broken outright. Naming any of them pins the connection to a protocol version a current server should refuse.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-4",
@@ -644,7 +644,7 @@
     "rule": {
       "id": "ballerina/email:1",
       "numericId": 1,
-      "name": "Avoid unverified server hostnames during SSL/TLS connections",
+      "name": "Mail server host names should be verified on TLS connections",
       "description": "An email client connects over TLS without verifying the server hostname.",
       "details": "With hostname verification disabled the client accepts a certificate issued for any host, so an attacker positioned on the network can present their own valid certificate and read or alter the connection.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-1",
@@ -693,7 +693,7 @@
     "rule": {
       "id": "ballerina/email:4",
       "numericId": 4,
-      "name": "Avoid using weak TLS protocol versions",
+      "name": "Weak TLS protocol versions should not be allowed",
       "description": "An email client names a withdrawn or broken TLS or SSL protocol version as an allowed protocol.",
       "details": "TLS 1.0 and TLS 1.1 rely on MD5 and SHA-1 in the handshake and lack modern cipher suites, leaving them open to downgrade and padding-oracle attacks, and SSL 3.0 is broken outright. Naming any of them pins the connection to a protocol version a current server should refuse.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-4",
@@ -742,7 +742,7 @@
     "rule": {
       "id": "ballerina/email:1",
       "numericId": 1,
-      "name": "Avoid unverified server hostnames during SSL/TLS connections",
+      "name": "Mail server host names should be verified on TLS connections",
       "description": "An email client connects over TLS without verifying the server hostname.",
       "details": "With hostname verification disabled the client accepts a certificate issued for any host, so an attacker positioned on the network can present their own valid certificate and read or alter the connection.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-1",
@@ -791,7 +791,7 @@
     "rule": {
       "id": "ballerina/email:4",
       "numericId": 4,
-      "name": "Avoid using weak TLS protocol versions",
+      "name": "Weak TLS protocol versions should not be allowed",
       "description": "An email client names a withdrawn or broken TLS or SSL protocol version as an allowed protocol.",
       "details": "TLS 1.0 and TLS 1.1 rely on MD5 and SHA-1 in the handshake and lack modern cipher suites, leaving them open to downgrade and padding-oracle attacks, and SSL 3.0 is broken outright. Naming any of them pins the connection to a protocol version a current server should refuse.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-4",
@@ -840,7 +840,7 @@
     "rule": {
       "id": "ballerina/email:1",
       "numericId": 1,
-      "name": "Avoid unverified server hostnames during SSL/TLS connections",
+      "name": "Mail server host names should be verified on TLS connections",
       "description": "An email client connects over TLS without verifying the server hostname.",
       "details": "With hostname verification disabled the client accepts a certificate issued for any host, so an attacker positioned on the network can present their own valid certificate and read or alter the connection.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-1",
@@ -889,7 +889,7 @@
     "rule": {
       "id": "ballerina/email:4",
       "numericId": 4,
-      "name": "Avoid using weak TLS protocol versions",
+      "name": "Weak TLS protocol versions should not be allowed",
       "description": "An email client names a withdrawn or broken TLS or SSL protocol version as an allowed protocol.",
       "details": "TLS 1.0 and TLS 1.1 rely on MD5 and SHA-1 in the handshake and lack modern cipher suites, leaving them open to downgrade and padding-oracle attacks, and SSL 3.0 is broken outright. Naming any of them pins the connection to a protocol version a current server should refuse.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-4",
@@ -938,7 +938,7 @@
     "rule": {
       "id": "ballerina/email:1",
       "numericId": 1,
-      "name": "Avoid unverified server hostnames during SSL/TLS connections",
+      "name": "Mail server host names should be verified on TLS connections",
       "description": "An email client connects over TLS without verifying the server hostname.",
       "details": "With hostname verification disabled the client accepts a certificate issued for any host, so an attacker positioned on the network can present their own valid certificate and read or alter the connection.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-1",
@@ -1025,7 +1025,7 @@
     "rule": {
       "id": "ballerina/email:4",
       "numericId": 4,
-      "name": "Avoid using weak TLS protocol versions",
+      "name": "Weak TLS protocol versions should not be allowed",
       "description": "An email client names a withdrawn or broken TLS or SSL protocol version as an allowed protocol.",
       "details": "TLS 1.0 and TLS 1.1 rely on MD5 and SHA-1 in the handshake and lack modern cipher suites, leaving them open to downgrade and padding-oracle attacks, and SSL 3.0 is broken outright. Naming any of them pins the connection to a protocol version a current server should refuse.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-4",
@@ -1074,7 +1074,7 @@
     "rule": {
       "id": "ballerina/email:1",
       "numericId": 1,
-      "name": "Avoid unverified server hostnames during SSL/TLS connections",
+      "name": "Mail server host names should be verified on TLS connections",
       "description": "An email client connects over TLS without verifying the server hostname.",
       "details": "With hostname verification disabled the client accepts a certificate issued for any host, so an attacker positioned on the network can present their own valid certificate and read or alter the connection.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-1",
@@ -1199,7 +1199,7 @@
     "rule": {
       "id": "ballerina/email:4",
       "numericId": 4,
-      "name": "Avoid using weak TLS protocol versions",
+      "name": "Weak TLS protocol versions should not be allowed",
       "description": "An email client names a withdrawn or broken TLS or SSL protocol version as an allowed protocol.",
       "details": "TLS 1.0 and TLS 1.1 rely on MD5 and SHA-1 in the handshake and lack modern cipher suites, leaving them open to downgrade and padding-oracle attacks, and SSL 3.0 is broken outright. Naming any of them pins the connection to a protocol version a current server should refuse.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-4",
@@ -1248,7 +1248,7 @@
     "rule": {
       "id": "ballerina/email:1",
       "numericId": 1,
-      "name": "Avoid unverified server hostnames during SSL/TLS connections",
+      "name": "Mail server host names should be verified on TLS connections",
       "description": "An email client connects over TLS without verifying the server hostname.",
       "details": "With hostname verification disabled the client accepts a certificate issued for any host, so an attacker positioned on the network can present their own valid certificate and read or alter the connection.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-1",
@@ -1335,7 +1335,7 @@
     "rule": {
       "id": "ballerina/email:4",
       "numericId": 4,
-      "name": "Avoid using weak TLS protocol versions",
+      "name": "Weak TLS protocol versions should not be allowed",
       "description": "An email client names a withdrawn or broken TLS or SSL protocol version as an allowed protocol.",
       "details": "TLS 1.0 and TLS 1.1 rely on MD5 and SHA-1 in the handshake and lack modern cipher suites, leaving them open to downgrade and padding-oracle attacks, and SSL 3.0 is broken outright. Naming any of them pins the connection to a protocol version a current server should refuse.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-4",
@@ -1384,7 +1384,7 @@
     "rule": {
       "id": "ballerina/email:1",
       "numericId": 1,
-      "name": "Avoid unverified server hostnames during SSL/TLS connections",
+      "name": "Mail server host names should be verified on TLS connections",
       "description": "An email client connects over TLS without verifying the server hostname.",
       "details": "With hostname verification disabled the client accepts a certificate issued for any host, so an attacker positioned on the network can present their own valid certificate and read or alter the connection.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-1",
@@ -1471,7 +1471,7 @@
     "rule": {
       "id": "ballerina/email:4",
       "numericId": 4,
-      "name": "Avoid using weak TLS protocol versions",
+      "name": "Weak TLS protocol versions should not be allowed",
       "description": "An email client names a withdrawn or broken TLS or SSL protocol version as an allowed protocol.",
       "details": "TLS 1.0 and TLS 1.1 rely on MD5 and SHA-1 in the handshake and lack modern cipher suites, leaving them open to downgrade and padding-oracle attacks, and SSL 3.0 is broken outright. Naming any of them pins the connection to a protocol version a current server should refuse.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-4",
@@ -1520,7 +1520,7 @@
     "rule": {
       "id": "ballerina/email:1",
       "numericId": 1,
-      "name": "Avoid unverified server hostnames during SSL/TLS connections",
+      "name": "Mail server host names should be verified on TLS connections",
       "description": "An email client connects over TLS without verifying the server hostname.",
       "details": "With hostname verification disabled the client accepts a certificate issued for any host, so an attacker positioned on the network can present their own valid certificate and read or alter the connection.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-1",
@@ -1607,7 +1607,7 @@
     "rule": {
       "id": "ballerina/email:4",
       "numericId": 4,
-      "name": "Avoid using weak TLS protocol versions",
+      "name": "Weak TLS protocol versions should not be allowed",
       "description": "An email client names a withdrawn or broken TLS or SSL protocol version as an allowed protocol.",
       "details": "TLS 1.0 and TLS 1.1 rely on MD5 and SHA-1 in the handshake and lack modern cipher suites, leaving them open to downgrade and padding-oracle attacks, and SSL 3.0 is broken outright. Naming any of them pins the connection to a protocol version a current server should refuse.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-4",
@@ -1656,7 +1656,7 @@
     "rule": {
       "id": "ballerina/email:1",
       "numericId": 1,
-      "name": "Avoid unverified server hostnames during SSL/TLS connections",
+      "name": "Mail server host names should be verified on TLS connections",
       "description": "An email client connects over TLS without verifying the server hostname.",
       "details": "With hostname verification disabled the client accepts a certificate issued for any host, so an attacker positioned on the network can present their own valid certificate and read or alter the connection.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-1",
@@ -1743,7 +1743,7 @@
     "rule": {
       "id": "ballerina/email:4",
       "numericId": 4,
-      "name": "Avoid using weak TLS protocol versions",
+      "name": "Weak TLS protocol versions should not be allowed",
       "description": "An email client names a withdrawn or broken TLS or SSL protocol version as an allowed protocol.",
       "details": "TLS 1.0 and TLS 1.1 rely on MD5 and SHA-1 in the handshake and lack modern cipher suites, leaving them open to downgrade and padding-oracle attacks, and SSL 3.0 is broken outright. Naming any of them pins the connection to a protocol version a current server should refuse.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-4",
@@ -1792,7 +1792,7 @@
     "rule": {
       "id": "ballerina/email:1",
       "numericId": 1,
-      "name": "Avoid unverified server hostnames during SSL/TLS connections",
+      "name": "Mail server host names should be verified on TLS connections",
       "description": "An email client connects over TLS without verifying the server hostname.",
       "details": "With hostname verification disabled the client accepts a certificate issued for any host, so an attacker positioned on the network can present their own valid certificate and read or alter the connection.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-1",
@@ -1879,7 +1879,7 @@
     "rule": {
       "id": "ballerina/email:4",
       "numericId": 4,
-      "name": "Avoid using weak TLS protocol versions",
+      "name": "Weak TLS protocol versions should not be allowed",
       "description": "An email client names a withdrawn or broken TLS or SSL protocol version as an allowed protocol.",
       "details": "TLS 1.0 and TLS 1.1 rely on MD5 and SHA-1 in the handshake and lack modern cipher suites, leaving them open to downgrade and padding-oracle attacks, and SSL 3.0 is broken outright. Naming any of them pins the connection to a protocol version a current server should refuse.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-4",
@@ -1928,7 +1928,7 @@
     "rule": {
       "id": "ballerina/email:1",
       "numericId": 1,
-      "name": "Avoid unverified server hostnames during SSL/TLS connections",
+      "name": "Mail server host names should be verified on TLS connections",
       "description": "An email client connects over TLS without verifying the server hostname.",
       "details": "With hostname verification disabled the client accepts a certificate issued for any host, so an attacker positioned on the network can present their own valid certificate and read or alter the connection.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-1",
@@ -2015,7 +2015,7 @@
     "rule": {
       "id": "ballerina/email:4",
       "numericId": 4,
-      "name": "Avoid using weak TLS protocol versions",
+      "name": "Weak TLS protocol versions should not be allowed",
       "description": "An email client names a withdrawn or broken TLS or SSL protocol version as an allowed protocol.",
       "details": "TLS 1.0 and TLS 1.1 rely on MD5 and SHA-1 in the handshake and lack modern cipher suites, leaving them open to downgrade and padding-oracle attacks, and SSL 3.0 is broken outright. Naming any of them pins the connection to a protocol version a current server should refuse.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-4",
@@ -2064,7 +2064,7 @@
     "rule": {
       "id": "ballerina/email:1",
       "numericId": 1,
-      "name": "Avoid unverified server hostnames during SSL/TLS connections",
+      "name": "Mail server host names should be verified on TLS connections",
       "description": "An email client connects over TLS without verifying the server hostname.",
       "details": "With hostname verification disabled the client accepts a certificate issued for any host, so an attacker positioned on the network can present their own valid certificate and read or alter the connection.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-1",
@@ -2113,7 +2113,7 @@
     "rule": {
       "id": "ballerina/email:4",
       "numericId": 4,
-      "name": "Avoid using weak TLS protocol versions",
+      "name": "Weak TLS protocol versions should not be allowed",
       "description": "An email client names a withdrawn or broken TLS or SSL protocol version as an allowed protocol.",
       "details": "TLS 1.0 and TLS 1.1 rely on MD5 and SHA-1 in the handshake and lack modern cipher suites, leaving them open to downgrade and padding-oracle attacks, and SSL 3.0 is broken outright. Naming any of them pins the connection to a protocol version a current server should refuse.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-4",
@@ -2162,7 +2162,7 @@
     "rule": {
       "id": "ballerina/email:1",
       "numericId": 1,
-      "name": "Avoid unverified server hostnames during SSL/TLS connections",
+      "name": "Mail server host names should be verified on TLS connections",
       "description": "An email client connects over TLS without verifying the server hostname.",
       "details": "With hostname verification disabled the client accepts a certificate issued for any host, so an attacker positioned on the network can present their own valid certificate and read or alter the connection.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-1",
@@ -2211,7 +2211,7 @@
     "rule": {
       "id": "ballerina/email:4",
       "numericId": 4,
-      "name": "Avoid using weak TLS protocol versions",
+      "name": "Weak TLS protocol versions should not be allowed",
       "description": "An email client names a withdrawn or broken TLS or SSL protocol version as an allowed protocol.",
       "details": "TLS 1.0 and TLS 1.1 rely on MD5 and SHA-1 in the handshake and lack modern cipher suites, leaving them open to downgrade and padding-oracle attacks, and SSL 3.0 is broken outright. Naming any of them pins the connection to a protocol version a current server should refuse.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-4",
@@ -2260,7 +2260,7 @@
     "rule": {
       "id": "ballerina/email:1",
       "numericId": 1,
-      "name": "Avoid unverified server hostnames during SSL/TLS connections",
+      "name": "Mail server host names should be verified on TLS connections",
       "description": "An email client connects over TLS without verifying the server hostname.",
       "details": "With hostname verification disabled the client accepts a certificate issued for any host, so an attacker positioned on the network can present their own valid certificate and read or alter the connection.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-1",
@@ -2309,7 +2309,7 @@
     "rule": {
       "id": "ballerina/email:4",
       "numericId": 4,
-      "name": "Avoid using weak TLS protocol versions",
+      "name": "Weak TLS protocol versions should not be allowed",
       "description": "An email client names a withdrawn or broken TLS or SSL protocol version as an allowed protocol.",
       "details": "TLS 1.0 and TLS 1.1 rely on MD5 and SHA-1 in the handshake and lack modern cipher suites, leaving them open to downgrade and padding-oracle attacks, and SSL 3.0 is broken outright. Naming any of them pins the connection to a protocol version a current server should refuse.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-4",
@@ -2358,7 +2358,7 @@
     "rule": {
       "id": "ballerina/email:1",
       "numericId": 1,
-      "name": "Avoid unverified server hostnames during SSL/TLS connections",
+      "name": "Mail server host names should be verified on TLS connections",
       "description": "An email client connects over TLS without verifying the server hostname.",
       "details": "With hostname verification disabled the client accepts a certificate issued for any host, so an attacker positioned on the network can present their own valid certificate and read or alter the connection.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-1",
@@ -2445,7 +2445,7 @@
     "rule": {
       "id": "ballerina/email:4",
       "numericId": 4,
-      "name": "Avoid using weak TLS protocol versions",
+      "name": "Weak TLS protocol versions should not be allowed",
       "description": "An email client names a withdrawn or broken TLS or SSL protocol version as an allowed protocol.",
       "details": "TLS 1.0 and TLS 1.1 rely on MD5 and SHA-1 in the handshake and lack modern cipher suites, leaving them open to downgrade and padding-oracle attacks, and SSL 3.0 is broken outright. Naming any of them pins the connection to a protocol version a current server should refuse.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-4",
@@ -2494,7 +2494,7 @@
     "rule": {
       "id": "ballerina/email:1",
       "numericId": 1,
-      "name": "Avoid unverified server hostnames during SSL/TLS connections",
+      "name": "Mail server host names should be verified on TLS connections",
       "description": "An email client connects over TLS without verifying the server hostname.",
       "details": "With hostname verification disabled the client accepts a certificate issued for any host, so an attacker positioned on the network can present their own valid certificate and read or alter the connection.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-1",
@@ -2619,7 +2619,7 @@
     "rule": {
       "id": "ballerina/email:4",
       "numericId": 4,
-      "name": "Avoid using weak TLS protocol versions",
+      "name": "Weak TLS protocol versions should not be allowed",
       "description": "An email client names a withdrawn or broken TLS or SSL protocol version as an allowed protocol.",
       "details": "TLS 1.0 and TLS 1.1 rely on MD5 and SHA-1 in the handshake and lack modern cipher suites, leaving them open to downgrade and padding-oracle attacks, and SSL 3.0 is broken outright. Naming any of them pins the connection to a protocol version a current server should refuse.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-4",
@@ -2668,7 +2668,7 @@
     "rule": {
       "id": "ballerina/email:1",
       "numericId": 1,
-      "name": "Avoid unverified server hostnames during SSL/TLS connections",
+      "name": "Mail server host names should be verified on TLS connections",
       "description": "An email client connects over TLS without verifying the server hostname.",
       "details": "With hostname verification disabled the client accepts a certificate issued for any host, so an attacker positioned on the network can present their own valid certificate and read or alter the connection.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-1",
@@ -2755,7 +2755,7 @@
     "rule": {
       "id": "ballerina/email:4",
       "numericId": 4,
-      "name": "Avoid using weak TLS protocol versions",
+      "name": "Weak TLS protocol versions should not be allowed",
       "description": "An email client names a withdrawn or broken TLS or SSL protocol version as an allowed protocol.",
       "details": "TLS 1.0 and TLS 1.1 rely on MD5 and SHA-1 in the handshake and lack modern cipher suites, leaving them open to downgrade and padding-oracle attacks, and SSL 3.0 is broken outright. Naming any of them pins the connection to a protocol version a current server should refuse.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-4",
@@ -2804,7 +2804,7 @@
     "rule": {
       "id": "ballerina/email:1",
       "numericId": 1,
-      "name": "Avoid unverified server hostnames during SSL/TLS connections",
+      "name": "Mail server host names should be verified on TLS connections",
       "description": "An email client connects over TLS without verifying the server hostname.",
       "details": "With hostname verification disabled the client accepts a certificate issued for any host, so an attacker positioned on the network can present their own valid certificate and read or alter the connection.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-1",
@@ -2891,7 +2891,7 @@
     "rule": {
       "id": "ballerina/email:4",
       "numericId": 4,
-      "name": "Avoid using weak TLS protocol versions",
+      "name": "Weak TLS protocol versions should not be allowed",
       "description": "An email client names a withdrawn or broken TLS or SSL protocol version as an allowed protocol.",
       "details": "TLS 1.0 and TLS 1.1 rely on MD5 and SHA-1 in the handshake and lack modern cipher suites, leaving them open to downgrade and padding-oracle attacks, and SSL 3.0 is broken outright. Naming any of them pins the connection to a protocol version a current server should refuse.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-4",
@@ -2940,7 +2940,7 @@
     "rule": {
       "id": "ballerina/email:1",
       "numericId": 1,
-      "name": "Avoid unverified server hostnames during SSL/TLS connections",
+      "name": "Mail server host names should be verified on TLS connections",
       "description": "An email client connects over TLS without verifying the server hostname.",
       "details": "With hostname verification disabled the client accepts a certificate issued for any host, so an attacker positioned on the network can present their own valid certificate and read or alter the connection.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-1",
@@ -3027,7 +3027,7 @@
     "rule": {
       "id": "ballerina/email:4",
       "numericId": 4,
-      "name": "Avoid using weak TLS protocol versions",
+      "name": "Weak TLS protocol versions should not be allowed",
       "description": "An email client names a withdrawn or broken TLS or SSL protocol version as an allowed protocol.",
       "details": "TLS 1.0 and TLS 1.1 rely on MD5 and SHA-1 in the handshake and lack modern cipher suites, leaving them open to downgrade and padding-oracle attacks, and SSL 3.0 is broken outright. Naming any of them pins the connection to a protocol version a current server should refuse.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-4",
@@ -3076,7 +3076,7 @@
     "rule": {
       "id": "ballerina/email:1",
       "numericId": 1,
-      "name": "Avoid unverified server hostnames during SSL/TLS connections",
+      "name": "Mail server host names should be verified on TLS connections",
       "description": "An email client connects over TLS without verifying the server hostname.",
       "details": "With hostname verification disabled the client accepts a certificate issued for any host, so an attacker positioned on the network can present their own valid certificate and read or alter the connection.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-1",
@@ -3163,7 +3163,7 @@
     "rule": {
       "id": "ballerina/email:4",
       "numericId": 4,
-      "name": "Avoid using weak TLS protocol versions",
+      "name": "Weak TLS protocol versions should not be allowed",
       "description": "An email client names a withdrawn or broken TLS or SSL protocol version as an allowed protocol.",
       "details": "TLS 1.0 and TLS 1.1 rely on MD5 and SHA-1 in the handshake and lack modern cipher suites, leaving them open to downgrade and padding-oracle attacks, and SSL 3.0 is broken outright. Naming any of them pins the connection to a protocol version a current server should refuse.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-4",
@@ -3212,7 +3212,7 @@
     "rule": {
       "id": "ballerina/email:1",
       "numericId": 1,
-      "name": "Avoid unverified server hostnames during SSL/TLS connections",
+      "name": "Mail server host names should be verified on TLS connections",
       "description": "An email client connects over TLS without verifying the server hostname.",
       "details": "With hostname verification disabled the client accepts a certificate issued for any host, so an attacker positioned on the network can present their own valid certificate and read or alter the connection.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-1",
@@ -3299,7 +3299,7 @@
     "rule": {
       "id": "ballerina/email:4",
       "numericId": 4,
-      "name": "Avoid using weak TLS protocol versions",
+      "name": "Weak TLS protocol versions should not be allowed",
       "description": "An email client names a withdrawn or broken TLS or SSL protocol version as an allowed protocol.",
       "details": "TLS 1.0 and TLS 1.1 rely on MD5 and SHA-1 in the handshake and lack modern cipher suites, leaving them open to downgrade and padding-oracle attacks, and SSL 3.0 is broken outright. Naming any of them pins the connection to a protocol version a current server should refuse.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-4",
@@ -3348,7 +3348,7 @@
     "rule": {
       "id": "ballerina/email:1",
       "numericId": 1,
-      "name": "Avoid unverified server hostnames during SSL/TLS connections",
+      "name": "Mail server host names should be verified on TLS connections",
       "description": "An email client connects over TLS without verifying the server hostname.",
       "details": "With hostname verification disabled the client accepts a certificate issued for any host, so an attacker positioned on the network can present their own valid certificate and read or alter the connection.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-1",
@@ -3435,7 +3435,7 @@
     "rule": {
       "id": "ballerina/email:4",
       "numericId": 4,
-      "name": "Avoid using weak TLS protocol versions",
+      "name": "Weak TLS protocol versions should not be allowed",
       "description": "An email client names a withdrawn or broken TLS or SSL protocol version as an allowed protocol.",
       "details": "TLS 1.0 and TLS 1.1 rely on MD5 and SHA-1 in the handshake and lack modern cipher suites, leaving them open to downgrade and padding-oracle attacks, and SSL 3.0 is broken outright. Naming any of them pins the connection to a protocol version a current server should refuse.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-4",
@@ -3484,7 +3484,7 @@
     "rule": {
       "id": "ballerina/email:1",
       "numericId": 1,
-      "name": "Avoid unverified server hostnames during SSL/TLS connections",
+      "name": "Mail server host names should be verified on TLS connections",
       "description": "An email client connects over TLS without verifying the server hostname.",
       "details": "With hostname verification disabled the client accepts a certificate issued for any host, so an attacker positioned on the network can present their own valid certificate and read or alter the connection.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-1",
@@ -3571,7 +3571,7 @@
     "rule": {
       "id": "ballerina/email:4",
       "numericId": 4,
-      "name": "Avoid using weak TLS protocol versions",
+      "name": "Weak TLS protocol versions should not be allowed",
       "description": "An email client names a withdrawn or broken TLS or SSL protocol version as an allowed protocol.",
       "details": "TLS 1.0 and TLS 1.1 rely on MD5 and SHA-1 in the handshake and lack modern cipher suites, leaving them open to downgrade and padding-oracle attacks, and SSL 3.0 is broken outright. Naming any of them pins the connection to a protocol version a current server should refuse.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-4",
@@ -3620,7 +3620,7 @@
     "rule": {
       "id": "ballerina/email:1",
       "numericId": 1,
-      "name": "Avoid unverified server hostnames during SSL/TLS connections",
+      "name": "Mail server host names should be verified on TLS connections",
       "description": "An email client connects over TLS without verifying the server hostname.",
       "details": "With hostname verification disabled the client accepts a certificate issued for any host, so an attacker positioned on the network can present their own valid certificate and read or alter the connection.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-1",
@@ -3669,7 +3669,7 @@
     "rule": {
       "id": "ballerina/email:4",
       "numericId": 4,
-      "name": "Avoid using weak TLS protocol versions",
+      "name": "Weak TLS protocol versions should not be allowed",
       "description": "An email client names a withdrawn or broken TLS or SSL protocol version as an allowed protocol.",
       "details": "TLS 1.0 and TLS 1.1 rely on MD5 and SHA-1 in the handshake and lack modern cipher suites, leaving them open to downgrade and padding-oracle attacks, and SSL 3.0 is broken outright. Naming any of them pins the connection to a protocol version a current server should refuse.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-4",
@@ -3718,7 +3718,7 @@
     "rule": {
       "id": "ballerina/email:1",
       "numericId": 1,
-      "name": "Avoid unverified server hostnames during SSL/TLS connections",
+      "name": "Mail server host names should be verified on TLS connections",
       "description": "An email client connects over TLS without verifying the server hostname.",
       "details": "With hostname verification disabled the client accepts a certificate issued for any host, so an attacker positioned on the network can present their own valid certificate and read or alter the connection.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-1",
@@ -3767,7 +3767,7 @@
     "rule": {
       "id": "ballerina/email:4",
       "numericId": 4,
-      "name": "Avoid using weak TLS protocol versions",
+      "name": "Weak TLS protocol versions should not be allowed",
       "description": "An email client names a withdrawn or broken TLS or SSL protocol version as an allowed protocol.",
       "details": "TLS 1.0 and TLS 1.1 rely on MD5 and SHA-1 in the handshake and lack modern cipher suites, leaving them open to downgrade and padding-oracle attacks, and SSL 3.0 is broken outright. Naming any of them pins the connection to a protocol version a current server should refuse.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-4",
@@ -3816,7 +3816,7 @@
     "rule": {
       "id": "ballerina/email:1",
       "numericId": 1,
-      "name": "Avoid unverified server hostnames during SSL/TLS connections",
+      "name": "Mail server host names should be verified on TLS connections",
       "description": "An email client connects over TLS without verifying the server hostname.",
       "details": "With hostname verification disabled the client accepts a certificate issued for any host, so an attacker positioned on the network can present their own valid certificate and read or alter the connection.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-1",
@@ -3865,7 +3865,7 @@
     "rule": {
       "id": "ballerina/email:4",
       "numericId": 4,
-      "name": "Avoid using weak TLS protocol versions",
+      "name": "Weak TLS protocol versions should not be allowed",
       "description": "An email client names a withdrawn or broken TLS or SSL protocol version as an allowed protocol.",
       "details": "TLS 1.0 and TLS 1.1 rely on MD5 and SHA-1 in the handshake and lack modern cipher suites, leaving them open to downgrade and padding-oracle attacks, and SSL 3.0 is broken outright. Naming any of them pins the connection to a protocol version a current server should refuse.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-4",
@@ -3914,7 +3914,7 @@
     "rule": {
       "id": "ballerina/email:1",
       "numericId": 1,
-      "name": "Avoid unverified server hostnames during SSL/TLS connections",
+      "name": "Mail server host names should be verified on TLS connections",
       "description": "An email client connects over TLS without verifying the server hostname.",
       "details": "With hostname verification disabled the client accepts a certificate issued for any host, so an attacker positioned on the network can present their own valid certificate and read or alter the connection.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-1",
@@ -4001,7 +4001,7 @@
     "rule": {
       "id": "ballerina/email:4",
       "numericId": 4,
-      "name": "Avoid using weak TLS protocol versions",
+      "name": "Weak TLS protocol versions should not be allowed",
       "description": "An email client names a withdrawn or broken TLS or SSL protocol version as an allowed protocol.",
       "details": "TLS 1.0 and TLS 1.1 rely on MD5 and SHA-1 in the handshake and lack modern cipher suites, leaving them open to downgrade and padding-oracle attacks, and SSL 3.0 is broken outright. Naming any of them pins the connection to a protocol version a current server should refuse.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-4",
@@ -4050,7 +4050,7 @@
     "rule": {
       "id": "ballerina/email:1",
       "numericId": 1,
-      "name": "Avoid unverified server hostnames during SSL/TLS connections",
+      "name": "Mail server host names should be verified on TLS connections",
       "description": "An email client connects over TLS without verifying the server hostname.",
       "details": "With hostname verification disabled the client accepts a certificate issued for any host, so an attacker positioned on the network can present their own valid certificate and read or alter the connection.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-1",
@@ -4175,7 +4175,7 @@
     "rule": {
       "id": "ballerina/email:4",
       "numericId": 4,
-      "name": "Avoid using weak TLS protocol versions",
+      "name": "Weak TLS protocol versions should not be allowed",
       "description": "An email client names a withdrawn or broken TLS or SSL protocol version as an allowed protocol.",
       "details": "TLS 1.0 and TLS 1.1 rely on MD5 and SHA-1 in the handshake and lack modern cipher suites, leaving them open to downgrade and padding-oracle attacks, and SSL 3.0 is broken outright. Naming any of them pins the connection to a protocol version a current server should refuse.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-4",
@@ -4224,7 +4224,7 @@
     "rule": {
       "id": "ballerina/email:1",
       "numericId": 1,
-      "name": "Avoid unverified server hostnames during SSL/TLS connections",
+      "name": "Mail server host names should be verified on TLS connections",
       "description": "An email client connects over TLS without verifying the server hostname.",
       "details": "With hostname verification disabled the client accepts a certificate issued for any host, so an attacker positioned on the network can present their own valid certificate and read or alter the connection.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-1",
@@ -4311,7 +4311,7 @@
     "rule": {
       "id": "ballerina/email:4",
       "numericId": 4,
-      "name": "Avoid using weak TLS protocol versions",
+      "name": "Weak TLS protocol versions should not be allowed",
       "description": "An email client names a withdrawn or broken TLS or SSL protocol version as an allowed protocol.",
       "details": "TLS 1.0 and TLS 1.1 rely on MD5 and SHA-1 in the handshake and lack modern cipher suites, leaving them open to downgrade and padding-oracle attacks, and SSL 3.0 is broken outright. Naming any of them pins the connection to a protocol version a current server should refuse.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-4",
@@ -4360,7 +4360,7 @@
     "rule": {
       "id": "ballerina/email:1",
       "numericId": 1,
-      "name": "Avoid unverified server hostnames during SSL/TLS connections",
+      "name": "Mail server host names should be verified on TLS connections",
       "description": "An email client connects over TLS without verifying the server hostname.",
       "details": "With hostname verification disabled the client accepts a certificate issued for any host, so an attacker positioned on the network can present their own valid certificate and read or alter the connection.",
       "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-1",

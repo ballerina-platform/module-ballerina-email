@@ -54,10 +54,10 @@ The conforming implementation of the specification is released and included in t
         * 5.2.1. [POP3 Service](#521-pop3-service)
         * 5.2.2. [IMAP Service](#522-imap-service)
 6. [Static Code Rules](#6-static-code-rules)
-    * 6.1. [Avoid unverified server hostnames during SSL/TLS connections](#61-avoid-unverified-server-hostnames-during-ssltls-connections)
-    * 6.2. [Avoid connecting to mail servers without TLS](#62-avoid-connecting-to-mail-servers-without-tls)
-    * 6.3. [Avoid falling back to cleartext when TLS is unavailable](#63-avoid-falling-back-to-cleartext-when-tls-is-unavailable)
-    * 6.4. [Avoid using weak TLS protocol versions](#64-avoid-using-weak-tls-protocol-versions)
+    * 6.1. [Mail server host names should be verified on TLS connections](#61-mail-server-host-names-should-be-verified-on-tls-connections)
+    * 6.2. [Mail server connections should not be made without TLS](#62-mail-server-connections-should-not-be-made-without-tls)
+    * 6.3. [Email clients should not fall back to plaintext when TLS is unavailable](#63-email-clients-should-not-fall-back-to-plaintext-when-tls-is-unavailable)
+    * 6.4. [Weak TLS protocol versions should not be allowed](#64-weak-tls-protocol-versions-should-not-be-allowed)
 
 ## 1. Overview
 This specification elaborates on Basic SMTP, POP3, IMAP4 clients and services/listeners.
@@ -487,12 +487,12 @@ The following static code rules are applied to the Email module.
 
 | Id                | Kind          | Description                                                                                                     |
 |-------------------|---------------|-------------------------------------------------------------------------------------------------------------------|
-| ballerina/email:1 | VULNERABILITY | [Avoid unverified server hostnames during SSL/TLS connections](#61-avoid-unverified-server-hostnames-during-ssltls-connections) |
-| ballerina/email:2 | VULNERABILITY | [Avoid connecting to mail servers without TLS](#62-avoid-connecting-to-mail-servers-without-tls)                 |
-| ballerina/email:3 | VULNERABILITY | [Avoid falling back to cleartext when TLS is unavailable](#63-avoid-falling-back-to-cleartext-when-tls-is-unavailable) |
-| ballerina/email:4 | VULNERABILITY | [Avoid using weak TLS protocol versions](#64-avoid-using-weak-tls-protocol-versions)                             |
+| ballerina/email:1 | VULNERABILITY | [Mail server host names should be verified on TLS connections](#61-mail-server-host-names-should-be-verified-on-tls-connections) |
+| ballerina/email:2 | VULNERABILITY | [Mail server connections should not be made without TLS](#62-mail-server-connections-should-not-be-made-without-tls)                 |
+| ballerina/email:3 | VULNERABILITY | [Email clients should not fall back to plaintext when TLS is unavailable](#63-email-clients-should-not-fall-back-to-plaintext-when-tls-is-unavailable) |
+| ballerina/email:4 | VULNERABILITY | [Weak TLS protocol versions should not be allowed](#64-weak-tls-protocol-versions-should-not-be-allowed)                             |
 
-### 6.1. Avoid unverified server hostnames during SSL/TLS connections
+### 6.1. Mail server host names should be verified on TLS connections
 
 Disabling host name verification keeps the encryption but removes the check that the certificate belongs to the server being contacted.
 
@@ -542,7 +542,7 @@ email:SmtpClient smtpClient = check new ("smtp.example.com", "sender@example.com
 - [CWE-297: Improper Validation of Certificate with Host Mismatch](https://cwe.mitre.org/data/definitions/297.html)
 - [OWASP Top 10:2025 A07 Authentication Failures](https://owasp.org/Top10/2025/A07_2025-Authentication_Failures/)
 
-### 6.2. Avoid connecting to mail servers without TLS
+### 6.2. Mail server connections should not be made without TLS
 
 `START_TLS_NEVER` keeps the connection in plaintext for its whole life.
 
@@ -588,7 +588,7 @@ email:SmtpClient smtpClient = check new ("smtp.example.com", "sender@example.com
 - [CWE-319: Cleartext Transmission of Sensitive Information](https://cwe.mitre.org/data/definitions/319.html)
 - [OWASP Top 10:2025 A04 Cryptographic Failures](https://owasp.org/Top10/2025/A04_2025-Cryptographic_Failures/)
 
-### 6.3. Avoid falling back to cleartext when TLS is unavailable
+### 6.3. Email clients should not fall back to plaintext when TLS is unavailable
 
 `START_TLS_AUTO` lets the server decide whether the connection is encrypted.
 
@@ -635,7 +635,7 @@ email:ImapClient imapClient = check new ("imap.example.com", "reader@example.com
 - [CWE-757: Selection of Less-Secure Algorithm During Negotiation](https://cwe.mitre.org/data/definitions/757.html)
 - [OWASP Top 10:2025 A04 Cryptographic Failures](https://owasp.org/Top10/2025/A04_2025-Cryptographic_Failures/)
 
-### 6.4. Avoid using weak TLS protocol versions
+### 6.4. Weak TLS protocol versions should not be allowed
 
 TLS 1.0, TLS 1.1 and the SSL family are withdrawn and should not be named.
 
