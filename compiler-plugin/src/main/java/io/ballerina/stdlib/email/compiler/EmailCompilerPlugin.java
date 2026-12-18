@@ -21,6 +21,7 @@ package io.ballerina.stdlib.email.compiler;
 import io.ballerina.projects.plugins.CompilerPlugin;
 import io.ballerina.projects.plugins.CompilerPluginContext;
 import io.ballerina.scan.ScannerContext;
+import io.ballerina.stdlib.email.compiler.staticcodeanalyzer.ScanToolCompatibility;
 
 /**
  * Email Compiler plugin.
@@ -33,6 +34,7 @@ public class EmailCompilerPlugin extends CompilerPlugin {
         context.addCodeAnalyzer(new EmailCodeAnalyzer());
         Object object = context.userData().get(SCANNER_CONTEXT);
         if (object instanceof ScannerContext scannerContext) {
+            ScanToolCompatibility.warnIfOutdated();
             context.addCodeAnalyzer(new EmailScanCodeAnalyzer(scannerContext.getReporter()));
         }
     }

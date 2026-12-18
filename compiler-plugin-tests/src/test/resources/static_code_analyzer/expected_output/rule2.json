@@ -2,241 +2,507 @@
   {
     "location": {
       "filePath": "cleartext.bal",
-      "startLine": 19,
-      "endLine": 19,
-      "startColumn": 0,
-      "endColumn": 6,
+      "startLine": 20,
+      "endLine": 20,
+      "startColumn": 1,
+      "endColumn": 7,
       "startOffset": 763,
-      "length": 6
+      "length": 6,
+      "snippet": "public"
     },
     "rule": {
       "id": "ballerina:3",
       "numericId": 3,
-      "description": "Non isolated public function",
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
     "fileName": "rule2/cleartext.bal",
-    "filePath": "module-ballerina-email/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/cleartext.bal"
+    "filePath": "module-ballerina-email/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/cleartext.bal",
+    "message": "Public function `neverStartTls` is not `isolated`.",
+    "hint": "Mark function `neverStartTls` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "17e460139d49c589fc60f87afd3cbd1b:1"
+    }
   },
   {
     "location": {
       "filePath": "cleartext.bal",
-      "startLine": 32,
-      "endLine": 32,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 1155,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/cleartext.bal",
-    "filePath": "module-ballerina-email/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/cleartext.bal"
-  },
-  {
-    "location": {
-      "filePath": "cleartext.bal",
-      "startLine": 38,
-      "endLine": 38,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 1373,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/cleartext.bal",
-    "filePath": "module-ballerina-email/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/cleartext.bal"
-  },
-  {
-    "location": {
-      "filePath": "cleartext.bal",
-      "startLine": 46,
-      "endLine": 46,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 1643,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/cleartext.bal",
-    "filePath": "module-ballerina-email/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/cleartext.bal"
-  },
-  {
-    "location": {
-      "filePath": "cleartext.bal",
-      "startLine": 54,
-      "endLine": 54,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 1958,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/cleartext.bal",
-    "filePath": "module-ballerina-email/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/cleartext.bal"
-  },
-  {
-    "location": {
-      "filePath": "cleartext.bal",
-      "startLine": 60,
-      "endLine": 60,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 2234,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/cleartext.bal",
-    "filePath": "module-ballerina-email/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/cleartext.bal"
-  },
-  {
-    "location": {
-      "filePath": "cleartext.bal",
-      "startLine": 67,
-      "endLine": 67,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 2595,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/cleartext.bal",
-    "filePath": "module-ballerina-email/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/cleartext.bal"
-  },
-  {
-    "location": {
-      "filePath": "cleartext.bal",
-      "startLine": 22,
-      "endLine": 22,
-      "startColumn": 8,
-      "endColumn": 39,
+      "startLine": 23,
+      "endLine": 23,
+      "startColumn": 9,
+      "endColumn": 40,
       "startOffset": 940,
-      "length": 31
+      "length": 31,
+      "snippet": "security: email:START_TLS_NEVER"
     },
     "rule": {
       "id": "ballerina/email:2",
       "numericId": 2,
-      "description": "An email client is configured to never negotiate TLS, so mailbox credentials and messages are sent in plaintext.",
+      "name": "Mail server connections should not be made without TLS",
+      "description": "An email client is configured to never negotiate TLS.",
+      "details": "Setting the client's security mode to never negotiate TLS keeps the connection in plaintext for its entire lifetime, so the mailbox credentials and every message sent over it are exposed to anyone positioned on the network path.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-2",
+      "severity": "HIGH",
+      "tags": [
+        "email",
+        "tls"
+      ],
+      "standards": {
+        "cwe": [
+          319
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule2/cleartext.bal",
-    "filePath": "module-ballerina-email/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/cleartext.bal"
+    "filePath": "module-ballerina-email/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/cleartext.bal",
+    "message": "The `email:SmtpClient` never negotiates TLS, so mailbox credentials and messages are sent in plaintext.",
+    "hint": "Set the `security` of the `email:SmtpClient` to `email:SSL` or `email:START_TLS_ALWAYS`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "e2f45097e03f470a4ce943af58fce19e:1"
+    }
   },
   {
     "location": {
       "filePath": "cleartext.bal",
-      "startLine": 29,
-      "endLine": 29,
-      "startColumn": 4,
-      "endColumn": 35,
+      "startLine": 30,
+      "endLine": 30,
+      "startColumn": 5,
+      "endColumn": 36,
       "startOffset": 1119,
-      "length": 31
+      "length": 31,
+      "snippet": "security: email:START_TLS_NEVER"
     },
     "rule": {
       "id": "ballerina/email:2",
       "numericId": 2,
-      "description": "An email client is configured to never negotiate TLS, so mailbox credentials and messages are sent in plaintext.",
+      "name": "Mail server connections should not be made without TLS",
+      "description": "An email client is configured to never negotiate TLS.",
+      "details": "Setting the client's security mode to never negotiate TLS keeps the connection in plaintext for its entire lifetime, so the mailbox credentials and every message sent over it are exposed to anyone positioned on the network path.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-2",
+      "severity": "HIGH",
+      "tags": [
+        "email",
+        "tls"
+      ],
+      "standards": {
+        "cwe": [
+          319
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule2/cleartext.bal",
-    "filePath": "module-ballerina-email/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/cleartext.bal"
+    "filePath": "module-ballerina-email/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/cleartext.bal",
+    "message": "The `email:PopClient` never negotiates TLS, so mailbox credentials and messages are sent in plaintext.",
+    "hint": "Set the `security` of the `email:PopClient` to `email:SSL` or `email:START_TLS_ALWAYS`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "e2f45097e03f470a4ce943af58fce19e:2"
+    }
   },
   {
     "location": {
       "filePath": "cleartext.bal",
-      "startLine": 56,
-      "endLine": 56,
-      "startColumn": 12,
-      "endColumn": 44,
+      "startLine": 33,
+      "endLine": 33,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 1155,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule2/cleartext.bal",
+    "filePath": "module-ballerina-email/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/cleartext.bal",
+    "message": "Public function `neverStartTlsPop` is not `isolated`.",
+    "hint": "Mark function `neverStartTlsPop` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "fc49b682cc2b2dbbd1b987f1c0f91cd3:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "cleartext.bal",
+      "startLine": 39,
+      "endLine": 39,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 1373,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule2/cleartext.bal",
+    "filePath": "module-ballerina-email/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/cleartext.bal",
+    "message": "Public function `alwaysStartTls` is not `isolated`.",
+    "hint": "Mark function `alwaysStartTls` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "2f35dc3eb65ef23357350b9c3d21a524:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "cleartext.bal",
+      "startLine": 47,
+      "endLine": 47,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 1643,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule2/cleartext.bal",
+    "filePath": "module-ballerina-email/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/cleartext.bal",
+    "message": "Public function `defaultSecurity` is not `isolated`.",
+    "hint": "Mark function `defaultSecurity` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "f41f602618e74ec4abd95f489155339b:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "cleartext.bal",
+      "startLine": 55,
+      "endLine": 55,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 1958,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule2/cleartext.bal",
+    "filePath": "module-ballerina-email/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/cleartext.bal",
+    "message": "Public function `neverStartTlsFlattened` is not `isolated`.",
+    "hint": "Mark function `neverStartTlsFlattened` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "398823334be81485eb6ffe27635fc5be:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "cleartext.bal",
+      "startLine": 57,
+      "endLine": 57,
+      "startColumn": 13,
+      "endColumn": 45,
       "startOffset": 2113,
-      "length": 32
+      "length": 32,
+      "snippet": "security = email:START_TLS_NEVER"
     },
     "rule": {
       "id": "ballerina/email:2",
       "numericId": 2,
-      "description": "An email client is configured to never negotiate TLS, so mailbox credentials and messages are sent in plaintext.",
+      "name": "Mail server connections should not be made without TLS",
+      "description": "An email client is configured to never negotiate TLS.",
+      "details": "Setting the client's security mode to never negotiate TLS keeps the connection in plaintext for its entire lifetime, so the mailbox credentials and every message sent over it are exposed to anyone positioned on the network path.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-2",
+      "severity": "HIGH",
+      "tags": [
+        "email",
+        "tls"
+      ],
+      "standards": {
+        "cwe": [
+          319
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule2/cleartext.bal",
-    "filePath": "module-ballerina-email/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/cleartext.bal"
+    "filePath": "module-ballerina-email/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/cleartext.bal",
+    "message": "The `email:SmtpClient` never negotiates TLS, so mailbox credentials and messages are sent in plaintext.",
+    "hint": "Set the `security` of the `email:SmtpClient` to `email:SSL` or `email:START_TLS_ALWAYS`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "bcd48a5717b9ad339806d14153ebcd3f:1"
+    }
   },
   {
     "location": {
       "filePath": "cleartext.bal",
       "startLine": 61,
       "endLine": 61,
-      "startColumn": 36,
-      "endColumn": 68,
-      "startOffset": 2328,
-      "length": 32
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 2234,
+      "length": 6,
+      "snippet": "public"
     },
     "rule": {
-      "id": "ballerina/email:2",
-      "numericId": 2,
-      "description": "An email client is configured to never negotiate TLS, so mailbox credentials and messages are sent in plaintext.",
-      "ruleKind": "VULNERABILITY"
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
     "fileName": "rule2/cleartext.bal",
-    "filePath": "module-ballerina-email/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/cleartext.bal"
+    "filePath": "module-ballerina-email/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/cleartext.bal",
+    "message": "Public function `neverStartTlsReordered` is not `isolated`.",
+    "hint": "Mark function `neverStartTlsReordered` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "1bdd83fb84e11cfd8a8a63ee98d8c550:1"
+    }
   },
   {
     "location": {
       "filePath": "cleartext.bal",
-      "startLine": 70,
-      "endLine": 70,
-      "startColumn": 8,
-      "endColumn": 35,
-      "startOffset": 2780,
-      "length": 27
+      "startLine": 62,
+      "endLine": 62,
+      "startColumn": 37,
+      "endColumn": 69,
+      "startOffset": 2328,
+      "length": 32,
+      "snippet": "security = email:START_TLS_NEVER"
     },
     "rule": {
       "id": "ballerina/email:2",
       "numericId": 2,
-      "description": "An email client is configured to never negotiate TLS, so mailbox credentials and messages are sent in plaintext.",
+      "name": "Mail server connections should not be made without TLS",
+      "description": "An email client is configured to never negotiate TLS.",
+      "details": "Setting the client's security mode to never negotiate TLS keeps the connection in plaintext for its entire lifetime, so the mailbox credentials and every message sent over it are exposed to anyone positioned on the network path.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-2",
+      "severity": "HIGH",
+      "tags": [
+        "email",
+        "tls"
+      ],
+      "standards": {
+        "cwe": [
+          319
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule2/cleartext.bal",
-    "filePath": "module-ballerina-email/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/cleartext.bal"
+    "filePath": "module-ballerina-email/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/cleartext.bal",
+    "message": "The `email:SmtpClient` never negotiates TLS, so mailbox credentials and messages are sent in plaintext.",
+    "hint": "Set the `security` of the `email:SmtpClient` to `email:SSL` or `email:START_TLS_ALWAYS`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "507e869d87d38c2a39744d68cf14a132:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "cleartext.bal",
+      "startLine": 68,
+      "endLine": 68,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 2595,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule2/cleartext.bal",
+    "filePath": "module-ballerina-email/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/cleartext.bal",
+    "message": "Public function `neverStartTlsAsString` is not `isolated`.",
+    "hint": "Mark function `neverStartTlsAsString` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "8c6ed3b8ddca56af95eafd32140eb2e2:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "cleartext.bal",
+      "startLine": 71,
+      "endLine": 71,
+      "startColumn": 9,
+      "endColumn": 36,
+      "startOffset": 2780,
+      "length": 27,
+      "snippet": "security: \"START_TLS_NEVER\""
+    },
+    "rule": {
+      "id": "ballerina/email:2",
+      "numericId": 2,
+      "name": "Mail server connections should not be made without TLS",
+      "description": "An email client is configured to never negotiate TLS.",
+      "details": "Setting the client's security mode to never negotiate TLS keeps the connection in plaintext for its entire lifetime, so the mailbox credentials and every message sent over it are exposed to anyone positioned on the network path.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-2",
+      "severity": "HIGH",
+      "tags": [
+        "email",
+        "tls"
+      ],
+      "standards": {
+        "cwe": [
+          319
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              4
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule2/cleartext.bal",
+    "filePath": "module-ballerina-email/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/cleartext.bal",
+    "message": "The `email:SmtpClient` never negotiates TLS, so mailbox credentials and messages are sent in plaintext.",
+    "hint": "Set the `security` of the `email:SmtpClient` to `email:SSL` or `email:START_TLS_ALWAYS`.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "f68aa21f10ac7128da92423860b24551:1"
+    }
   }
 ]
