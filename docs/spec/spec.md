@@ -521,6 +521,10 @@ Leave `verifyHostName` at its default of `true`. Where a certificate genuinely d
 email:SmtpClient smtpClient = check new ("smtp.example.com", "sender@example.com", "password", clientConfig = {
     secureSocket: {
         cert: "/path/to/public.crt",
+        protocol: {
+            name: email:TLS,
+            versions: ["TLSv1.2", "TLSv1.3"]
+        },
         verifyHostName: false
     }
 });
@@ -531,7 +535,11 @@ email:SmtpClient smtpClient = check new ("smtp.example.com", "sender@example.com
 ```ballerina
 email:SmtpClient smtpClient = check new ("smtp.example.com", "sender@example.com", "password", clientConfig = {
     secureSocket: {
-        cert: "/path/to/public.crt"
+        cert: "/path/to/public.crt",
+        protocol: {
+            name: email:TLS,
+            versions: ["TLSv1.2", "TLSv1.3"]
+        }
     }
 });
 ```
