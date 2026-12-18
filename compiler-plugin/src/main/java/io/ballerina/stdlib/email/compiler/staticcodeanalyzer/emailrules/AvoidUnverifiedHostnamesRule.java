@@ -37,6 +37,9 @@ import static io.ballerina.stdlib.email.compiler.staticcodeanalyzer.EmailRule.AV
  */
 public class AvoidUnverifiedHostnamesRule implements EmailClientConfigRule {
 
+    private static final String MESSAGE = "The `%s` connects over TLS without verifying the server hostname.";
+    private static final String HINT = "Remove `verifyHostName: false` from the `%s` configuration.";
+    private static final String CLIENT_PREFIX = "email:";
     private static final String SECURE_SOCKET = "secureSocket";
     private static final String VERIFY_HOST_NAME = "verifyHostName";
     private static final String FALSE_LITERAL = "false";
@@ -51,7 +54,8 @@ public class AvoidUnverifiedHostnamesRule implements EmailClientConfigRule {
         Optional<ExpressionNode> value = verifyHostName.get().valueExpr();
         if (value.isPresent()
                 && FALSE_LITERAL.equals(getEffectiveExpression(value.get()).toSourceCode().trim())) {
-            context.reportIssue(verifyHostName.get().location(), getRuleId());
+            String client = CLIENT_PREFIX + context.getClientTypeName();
+            context.reportIssue(verifyHostName.get().location(), getRuleId(), MESSAGE, client, HINT, client);
         }
     }
 

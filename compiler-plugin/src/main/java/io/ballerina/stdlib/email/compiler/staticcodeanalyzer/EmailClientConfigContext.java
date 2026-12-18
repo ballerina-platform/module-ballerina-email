@@ -28,6 +28,7 @@ import io.ballerina.compiler.syntax.tree.PositionalArgumentNode;
 import io.ballerina.compiler.syntax.tree.SeparatedNodeList;
 import io.ballerina.compiler.syntax.tree.SpecificFieldNode;
 import io.ballerina.projects.Document;
+import io.ballerina.scan.IssueDetails;
 import io.ballerina.scan.Reporter;
 import io.ballerina.tools.diagnostics.Location;
 
@@ -214,22 +215,49 @@ public class EmailClientConfigContext {
     }
 
     /**
-     * Report an issue against a field of the client configuration, at wherever that field was written.
+     * Report an issue against a field of the client configuration, at wherever that field was written, with a
+     * message and a hint that each quote a piece of code.
+     * <p>
+     * The scan tool sets the message and the hint only when their code can be quoted; otherwise the issue uses the
+     * ones of its rule in {@code rules.json}. A scan tool older than 1.0.0 takes neither, so the issue then uses both
+     * of its rule.
      *
-     * @param fieldName the field the issue is about
-     * @param ruleId    the rule reporting the issue
+     * @param fieldName     the field the issue is about
+     * @param ruleId        the rule reporting the issue
+     * @param messageFormat the message, with a {@code %s} for its code
+     * @param messageCode   the code the message quotes
+     * @param hintFormat    the hint, with a {@code %s} for its code
+     * @param hintCode      the code the hint quotes
      */
-    public void reportConfigFieldIssue(String fieldName, int ruleId) {
-        findConfigFieldNode(fieldName).ifPresent(node -> reportIssue(node.location(), ruleId));
+    public void reportConfigFieldIssue(String fieldName, int ruleId, String messageFormat, String messageCode,
+                                       String hintFormat, String hintCode) {
+        findConfigFieldNode(fieldName).ifPresent(node -> reportIssue(node.location(), ruleId, messageFormat,
+                messageCode, hintFormat, hintCode));
     }
 
     /**
-     * Report an issue against this construction.
+     * Report an issue against this construction, with a message and a hint that each quote a piece of code.
+     * <p>
+     * The scan tool sets the message and the hint only when their code can be quoted; otherwise the issue uses the
+     * ones of its rule in {@code rules.json}. A scan tool older than 1.0.0 takes neither, so the issue then uses both
+     * of its rule.
      *
-     * @param location the location to report at
-     * @param ruleId   the rule reporting the issue
+     * @param location      the location to report at
+     * @param ruleId        the rule reporting the issue
+     * @param messageFormat the message, with a {@code %s} for its code
+     * @param messageCode   the code the message quotes
+     * @param hintFormat    the hint, with a {@code %s} for its code
+     * @param hintCode      the code the hint quotes
      */
-    public void reportIssue(Location location, int ruleId) {
-        this.reporter.reportIssue(this.document, location, ruleId);
+    public void reportIssue(Location location, int ruleId, String messageFormat, String messageCode,
+                            String hintFormat, String hintCode) {
+        if (!ScanToolCompatibility.supportsIssueDetails()) {
+            this.reporter.reportIssue(this.document, location, ruleId);
+            return;
+        }
+        this.reporter.reportIssue(this.document, location, ruleId, IssueDetails.builder()
+                .message(messageFormat, messageCode)
+                .hint(hintFormat, hintCode)
+                .build());
     }
 }

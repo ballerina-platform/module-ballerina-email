@@ -2,11 +2,14 @@
   {
     "id": 1,
     "kind": "VULNERABILITY",
-    "name": "Avoid unverified server hostnames during SSL/TLS connections",
-    "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-1",
     "severity": "HIGH",
+    "name": "Avoid unverified server hostnames during SSL/TLS connections",
     "description": "An email client connects over TLS without verifying the server hostname.",
-    "fullDescription": "With hostname verification disabled the client accepts a certificate issued for any host, so an attacker positioned on the network can present their own valid certificate and read or alter the connection. Leave hostname verification enabled.",
+    "fullDescription": "With hostname verification disabled the client accepts a certificate issued for any host, so an attacker positioned on the network can present their own valid certificate and read or alter the connection.",
+    "message": "The email client connects over TLS without verifying the server hostname.",
+    "hint": "Leave hostname verification enabled.",
+    "remediationEffort": "TRIVIAL",
+    "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-1",
     "tags": [
       "email",
       "tls"
@@ -19,19 +22,49 @@
       "owasp": [
         {
           "year": 2025,
-          "categories": [7]
+          "categories": [
+            7
+          ]
         }
       ]
+    },
+    "examples": {
+      "noncompliant": [
+        {
+          "code": "import ballerina/email;\n\npublic function main() returns error? {\n    email:PopClient _ = check new (\"pop.example.com\", \"user@example.com\", \"pass123\", clientConfig = {\n        port: 995,\n        secureSocket: {\n            cert: \"path/to/certfile.crt\",\n            protocol: {\n                name: email:TLS,\n                versions: [\"TLSv1.2\", \"TLSv1.1\"]\n            },\n            ciphers: [\"TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA\"],\n            verifyHostName: false // Noncompliant\n        }\n    });\n}\n"
+        }
+      ],
+      "compliant": [
+        {
+          "description": "Enable hostname verification to ensure the server's certificate matches the hostname.",
+          "code": "import ballerina/email;\n\npublic function main() returns error? {\n    email:PopClient _ = check new (\"pop.example.com\", \"user@example.com\", \"pass123\", clientConfig = {\n        port: 995,\n        secureSocket: {\n            cert: \"path/to/certfile.crt\",\n            protocol: {\n                name: email:TLS,\n                versions: [\"TLSv1.2\"]\n            },\n            ciphers: [\"TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA\"],\n            verifyHostName: true\n        }\n    });\n}\n"
+        }
+      ]
+    },
+    "lifecycle": {
+      "added": {
+        "distribution": "2201.12.0",
+        "scanTool": "0.11.0",
+        "library": "2.12.1"
+      }
+    },
+    "extensions": {
+      "sonar": {
+        "cleanCodeAttribute": "TRUSTWORTHY"
+      }
     }
   },
   {
     "id": 2,
     "kind": "VULNERABILITY",
-    "name": "Avoid connecting to mail servers without TLS",
-    "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-2",
     "severity": "HIGH",
+    "name": "Avoid connecting to mail servers without TLS",
     "description": "An email client is configured to never negotiate TLS, so mailbox credentials and messages are sent in plaintext.",
-    "fullDescription": "Setting the client's security mode to never negotiate TLS keeps the connection in plaintext for its entire lifetime, so the mailbox credentials and every message sent over it are exposed to anyone positioned on the network path. Configure the client to require TLS instead of disabling it.",
+    "fullDescription": "Setting the client's security mode to never negotiate TLS keeps the connection in plaintext for its entire lifetime, so the mailbox credentials and every message sent over it are exposed to anyone positioned on the network path.",
+    "message": "The email client never negotiates TLS, so mailbox credentials and messages are sent in plaintext.",
+    "hint": "Configure the client to require TLS, with `email:SSL` or `email:START_TLS_ALWAYS`.",
+    "remediationEffort": "TRIVIAL",
+    "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-2",
     "tags": [
       "email",
       "tls"
@@ -43,19 +76,49 @@
       "owasp": [
         {
           "year": 2025,
-          "categories": [4]
+          "categories": [
+            4
+          ]
         }
       ]
+    },
+    "examples": {
+      "noncompliant": [
+        {
+          "code": "import ballerina/email;\n\nemail:SmtpClient smtpClient = check new (\"smtp.example.com\", \"sender@example.com\", \"password\", clientConfig = {\n    port: 25,\n    security: email:START_TLS_NEVER // Noncompliant\n});\n"
+        }
+      ],
+      "compliant": [
+        {
+          "description": "Use `SSL` for an implicitly encrypted connection, or `START_TLS_ALWAYS` where the protocol requires the upgrade form.",
+          "code": "import ballerina/email;\n\nemail:SmtpClient smtpClient = check new (\"smtp.example.com\", \"sender@example.com\", \"password\", clientConfig = {\n    port: 587,\n    security: email:START_TLS_ALWAYS\n});\n"
+        }
+      ]
+    },
+    "lifecycle": {
+      "added": {
+        "distribution": "2201.12.0",
+        "scanTool": "0.11.0",
+        "library": "2.14.1"
+      }
+    },
+    "extensions": {
+      "sonar": {
+        "cleanCodeAttribute": "TRUSTWORTHY"
+      }
     }
   },
   {
     "id": 3,
     "kind": "VULNERABILITY",
-    "name": "Avoid falling back to cleartext when TLS is unavailable",
-    "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-3",
     "severity": "MEDIUM",
+    "name": "Avoid falling back to cleartext when TLS is unavailable",
     "description": "An email client falls back to plaintext whenever the mail server does not advertise STARTTLS.",
-    "fullDescription": "Opportunistic TLS upgrades the connection only when the server advertises STARTTLS and continues in plaintext otherwise, so whether the credentials are encrypted is decided by the server's greeting. An attacker positioned on the network can strip that advertisement to force the client into plaintext with nothing to indicate a downgrade occurred. Require TLS instead of negotiating it opportunistically.",
+    "fullDescription": "Opportunistic TLS upgrades the connection only when the server advertises STARTTLS and continues in plaintext otherwise, so whether the credentials are encrypted is decided by the server's greeting. An attacker positioned on the network can strip that advertisement to force the client into plaintext with nothing to indicate a downgrade occurred.",
+    "message": "The email client falls back to plaintext when the mail server does not advertise STARTTLS.",
+    "hint": "Require TLS with `email:START_TLS_ALWAYS` or `email:SSL` instead of negotiating it opportunistically.",
+    "remediationEffort": "TRIVIAL",
+    "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-3",
     "tags": [
       "email",
       "tls"
@@ -68,19 +131,49 @@
       "owasp": [
         {
           "year": 2025,
-          "categories": [4]
+          "categories": [
+            4
+          ]
         }
       ]
+    },
+    "examples": {
+      "noncompliant": [
+        {
+          "code": "import ballerina/email;\n\nemail:ImapClient imapClient = check new (\"imap.example.com\", \"reader@example.com\", \"password\", clientConfig = {\n    port: 143,\n    security: email:START_TLS_AUTO // Noncompliant\n});\n"
+        }
+      ],
+      "compliant": [
+        {
+          "description": "Use `START_TLS_ALWAYS`, which fails the connection instead of downgrading it, or `SSL` for an implicitly encrypted connection.",
+          "code": "import ballerina/email;\n\nemail:ImapClient imapClient = check new (\"imap.example.com\", \"reader@example.com\", \"password\", clientConfig = {\n    port: 143,\n    security: email:START_TLS_ALWAYS\n});\n"
+        }
+      ]
+    },
+    "lifecycle": {
+      "added": {
+        "distribution": "2201.12.0",
+        "scanTool": "0.11.0",
+        "library": "2.14.1"
+      }
+    },
+    "extensions": {
+      "sonar": {
+        "cleanCodeAttribute": "TRUSTWORTHY"
+      }
     }
   },
   {
     "id": 4,
     "kind": "VULNERABILITY",
-    "name": "Avoid using weak TLS protocol versions",
-    "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-4",
     "severity": "MEDIUM",
+    "name": "Avoid using weak TLS protocol versions",
     "description": "An email client names a withdrawn or broken TLS or SSL protocol version as an allowed protocol.",
-    "fullDescription": "TLS 1.0 and TLS 1.1 rely on MD5 and SHA-1 in the handshake and lack modern cipher suites, leaving them open to downgrade and padding-oracle attacks, and SSL 3.0 is broken outright. Naming any of them pins the connection to a protocol version a current server should refuse. Restrict the allowed protocol versions to TLS 1.2 or later.",
+    "fullDescription": "TLS 1.0 and TLS 1.1 rely on MD5 and SHA-1 in the handshake and lack modern cipher suites, leaving them open to downgrade and padding-oracle attacks, and SSL 3.0 is broken outright. Naming any of them pins the connection to a protocol version a current server should refuse.",
+    "message": "A withdrawn or broken TLS or SSL protocol version is allowed.",
+    "hint": "Allow only TLS 1.2 or later.",
+    "remediationEffort": "TRIVIAL",
+    "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-4",
     "tags": [
       "email",
       "tls"
@@ -93,9 +186,36 @@
       "owasp": [
         {
           "year": 2025,
-          "categories": [4]
+          "categories": [
+            4
+          ]
         }
       ]
+    },
+    "examples": {
+      "noncompliant": [
+        {
+          "code": "import ballerina/email;\n\nemail:SmtpClient smtpClient = check new (\"smtp.example.com\", \"sender@example.com\", \"password\", clientConfig = {\n    secureSocket: {\n        cert: \"/path/to/public.crt\",\n        protocol: {\n            name: email:TLS,\n            versions: [\"TLSv1.2\", \"TLSv1.1\"] // Noncompliant\n        }\n    }\n});\n"
+        }
+      ],
+      "compliant": [
+        {
+          "description": "Name only TLS 1.2 and TLS 1.3, or leave `protocol` unset and take the runtime's defaults.",
+          "code": "import ballerina/email;\n\nemail:SmtpClient smtpClient = check new (\"smtp.example.com\", \"sender@example.com\", \"password\", clientConfig = {\n    secureSocket: {\n        cert: \"/path/to/public.crt\",\n        protocol: {\n            name: email:TLS,\n            versions: [\"TLSv1.2\", \"TLSv1.3\"]\n        }\n    }\n});\n"
+        }
+      ]
+    },
+    "lifecycle": {
+      "added": {
+        "distribution": "2201.12.0",
+        "scanTool": "0.11.0",
+        "library": "2.14.1"
+      }
+    },
+    "extensions": {
+      "sonar": {
+        "cleanCodeAttribute": "TRUSTWORTHY"
+      }
     }
   }
 ]
