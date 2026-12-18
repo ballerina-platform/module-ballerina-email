@@ -1,0 +1,8 @@
+# Observability is on for every test: metrics are kept in the runtime without a reporter, and spans go to the mock
+# tracer (see observability_test.bal).
+
+[ballerina.observe]
+metricsEnabled = true
+metricsReporter = "none"
+tracingEnabled = true
+tracingProvider = "mock"
