@@ -16,6 +16,7 @@
 
 import ballerina/jballerina.java;
 import ballerina/lang.runtime;
+import ballerina/log;
 import ballerina/observe;
 import ballerina/observe.mockextension;
 import ballerina/test;
@@ -36,7 +37,7 @@ const int OBS_IMAP_PORT = 3743;
 const int OBS_POP_PORT = 3710;
 // Nothing listens on this port
 const int OBS_CLOSED_PORT = 3799;
-const string OBS_PASSWORD = "abcdef123";
+const string OBS_PASSWORD = "changeme";
 const string OBS_FOLDER = "INBOX";
 
 const string OBS_IMAP_SUBJECT = "Observed IMAP E-Mail";
@@ -322,9 +323,11 @@ Service obsListenerService = service object {
     }
 
     remote function onError(Error emailError) {
+        log:printDebug("onError invoked", 'error = emailError);
     }
 
     remote function onClose(Error? closeError) {
+        log:printDebug("onClose invoked", 'error = closeError);
     }
 };
 

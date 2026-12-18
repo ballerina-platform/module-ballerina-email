@@ -46,7 +46,7 @@ public final class ObservabilityTestServer {
     private static final int IMAP_PORT = 3743;
     private static final int POP3_PORT = 3710;
     private static final int SERVER_TIMEOUT = 10000;
-    private static final String PASSWORD = "abcdef123";
+    private static final String PASSWORD = "changeme";
     private static final String[] USERS = {"obsimap", "obspop", "obslistener", "obsidle"};
     private static final Map<String, GreenMailUser> MAILBOXES = new HashMap<>();
     private static GreenMail mailServer;
