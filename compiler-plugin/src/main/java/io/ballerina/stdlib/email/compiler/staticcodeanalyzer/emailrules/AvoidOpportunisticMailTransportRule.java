@@ -39,7 +39,7 @@ public class AvoidOpportunisticMailTransportRule implements EmailClientConfigRul
     private static final String MESSAGE =
             "The `%s` falls back to plaintext when the mail server does not advertise STARTTLS.";
     private static final String HINT =
-            "Set the `security` of the `%s` to `email:START_TLS_ALWAYS` or `email:SSL` to require TLS.";
+            "Set the `security` of the `%s` to `email:SSL` or `email:START_TLS_ALWAYS` to require TLS.";
     private static final String CLIENT_PREFIX = "email:";
     private static final String SECURITY_FIELD = "security";
     private static final String START_TLS_AUTO = "START_TLS_AUTO";

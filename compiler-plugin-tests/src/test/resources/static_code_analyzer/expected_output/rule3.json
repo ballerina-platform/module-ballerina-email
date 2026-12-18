@@ -81,7 +81,7 @@
     "fileName": "rule3/opportunistic.bal",
     "filePath": "module-ballerina-email/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/opportunistic.bal",
     "message": "The `email:SmtpClient` falls back to plaintext when the mail server does not advertise STARTTLS.",
-    "hint": "Set the `security` of the `email:SmtpClient` to `email:START_TLS_ALWAYS` or `email:SSL` to require TLS.",
+    "hint": "Set the `security` of the `email:SmtpClient` to `email:SSL` or `email:START_TLS_ALWAYS` to require TLS.",
     "partialFingerprints": {
       "ballerinaScanHash/v1": "4fcd7efbd80990e40a538e480e8c5d31:1"
     }
@@ -168,7 +168,7 @@
     "fileName": "rule3/opportunistic.bal",
     "filePath": "module-ballerina-email/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/opportunistic.bal",
     "message": "The `email:ImapClient` falls back to plaintext when the mail server does not advertise STARTTLS.",
-    "hint": "Set the `security` of the `email:ImapClient` to `email:START_TLS_ALWAYS` or `email:SSL` to require TLS.",
+    "hint": "Set the `security` of the `email:ImapClient` to `email:SSL` or `email:START_TLS_ALWAYS` to require TLS.",
     "partialFingerprints": {
       "ballerinaScanHash/v1": "4fcd7efbd80990e40a538e480e8c5d31:2"
     }
@@ -293,7 +293,7 @@
     "fileName": "rule3/opportunistic.bal",
     "filePath": "module-ballerina-email/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/opportunistic.bal",
     "message": "The `email:SmtpClient` falls back to plaintext when the mail server does not advertise STARTTLS.",
-    "hint": "Set the `security` of the `email:SmtpClient` to `email:START_TLS_ALWAYS` or `email:SSL` to require TLS.",
+    "hint": "Set the `security` of the `email:SmtpClient` to `email:SSL` or `email:START_TLS_ALWAYS` to require TLS.",
     "partialFingerprints": {
       "ballerinaScanHash/v1": "233801017fe689e839db05963e1bf170:1"
     }
@@ -380,7 +380,7 @@
     "fileName": "rule3/opportunistic.bal",
     "filePath": "module-ballerina-email/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule3/opportunistic.bal",
     "message": "The `email:ImapClient` falls back to plaintext when the mail server does not advertise STARTTLS.",
-    "hint": "Set the `security` of the `email:ImapClient` to `email:START_TLS_ALWAYS` or `email:SSL` to require TLS.",
+    "hint": "Set the `security` of the `email:ImapClient` to `email:SSL` or `email:START_TLS_ALWAYS` to require TLS.",
     "partialFingerprints": {
       "ballerinaScanHash/v1": "0dbc452203a6206cc60b9b346a853b42:1"
     }

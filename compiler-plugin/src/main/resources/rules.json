@@ -90,8 +90,8 @@
       ],
       "compliant": [
         {
-          "description": "Use `SSL` for an implicitly encrypted connection, or `START_TLS_ALWAYS` where the protocol requires the upgrade form.",
-          "code": "import ballerina/email;\n\nemail:SmtpClient smtpClient = check new (\"smtp.example.com\", \"sender@example.com\", \"password\", clientConfig = {\n    port: 587,\n    security: email:START_TLS_ALWAYS\n});\n"
+          "description": "Use `SSL`, which encrypts the connection from the start.",
+          "code": "import ballerina/email;\n\nemail:SmtpClient smtpClient = check new (\"smtp.example.com\", \"sender@example.com\", \"password\", clientConfig = {\n    port: 465,\n    security: email:SSL\n});\n"
         }
       ]
     },
@@ -116,7 +116,7 @@
     "description": "An email client falls back to plaintext whenever the mail server does not advertise STARTTLS.",
     "fullDescription": "Opportunistic TLS upgrades the connection only when the server advertises STARTTLS and continues in plaintext otherwise, so whether the credentials are encrypted is decided by the server's greeting. An attacker positioned on the network can strip that advertisement to force the client into plaintext with nothing to indicate a downgrade occurred.",
     "message": "The email client falls back to plaintext when the mail server does not advertise STARTTLS.",
-    "hint": "Require TLS with `email:START_TLS_ALWAYS` or `email:SSL` instead of negotiating it opportunistically.",
+    "hint": "Require TLS with `email:SSL` or `email:START_TLS_ALWAYS` instead of negotiating it opportunistically.",
     "remediationEffort": "TRIVIAL",
     "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-email-3",
     "tags": [
@@ -145,8 +145,8 @@
       ],
       "compliant": [
         {
-          "description": "Use `START_TLS_ALWAYS`, which fails the connection instead of downgrading it, or `SSL` for an implicitly encrypted connection.",
-          "code": "import ballerina/email;\n\nemail:ImapClient imapClient = check new (\"imap.example.com\", \"reader@example.com\", \"password\", clientConfig = {\n    port: 143,\n    security: email:START_TLS_ALWAYS\n});\n"
+          "description": "Use `SSL`, which encrypts the connection from the start, so the server cannot downgrade it.",
+          "code": "import ballerina/email;\n\nemail:ImapClient imapClient = check new (\"imap.example.com\", \"reader@example.com\", \"password\", clientConfig = {\n    port: 993,\n    security: email:SSL\n});\n"
         }
       ]
     },
@@ -200,7 +200,7 @@
       ],
       "compliant": [
         {
-          "description": "Name only TLS 1.2 and TLS 1.3, or leave `protocol` unset and take the runtime's defaults.",
+          "description": "Name only TLS 1.2 and TLS 1.3.",
           "code": "import ballerina/email;\n\nemail:SmtpClient smtpClient = check new (\"smtp.example.com\", \"sender@example.com\", \"password\", clientConfig = {\n    secureSocket: {\n        cert: \"/path/to/public.crt\",\n        protocol: {\n            name: email:TLS,\n            versions: [\"TLSv1.2\", \"TLSv1.3\"]\n        }\n    }\n});\n"
         }
       ]

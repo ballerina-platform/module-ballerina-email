@@ -563,7 +563,7 @@ Anyone on the network path reads the mailbox credentials and every message the c
 
 #### 6.2.3. How can I fix this?
 
-Use `SSL` for an implicitly encrypted connection, or `START_TLS_ALWAYS` where the protocol requires the upgrade form.
+Use `SSL`, which encrypts the connection from the start.
 
 **Non-compliant code:**
 
@@ -578,8 +578,8 @@ email:SmtpClient smtpClient = check new ("smtp.example.com", "sender@example.com
 
 ```ballerina
 email:SmtpClient smtpClient = check new ("smtp.example.com", "sender@example.com", "password", clientConfig = {
-    port: 587,
-    security: email:START_TLS_ALWAYS
+    port: 465,
+    security: email:SSL
 });
 ```
 
@@ -609,7 +609,7 @@ An attacker who can modify traffic downgrades the connection silently and reads 
 
 #### 6.3.3. How can I fix this?
 
-Use `START_TLS_ALWAYS`, which fails the connection instead of downgrading it, or `SSL` for an implicitly encrypted connection.
+Use `SSL`, which encrypts the connection from the start, so the server cannot downgrade it.
 
 **Non-compliant code:**
 
@@ -624,8 +624,8 @@ email:ImapClient imapClient = check new ("imap.example.com", "reader@example.com
 
 ```ballerina
 email:ImapClient imapClient = check new ("imap.example.com", "reader@example.com", "password", clientConfig = {
-    port: 143,
-    security: email:START_TLS_ALWAYS
+    port: 993,
+    security: email:SSL
 });
 ```
 
@@ -656,7 +656,7 @@ An attacker able to influence the negotiation can hold the connection at a weak 
 
 #### 6.4.3. How can I fix this?
 
-Name only TLS 1.2 and TLS 1.3, or leave `protocol` unset and take the runtime's defaults.
+Name only TLS 1.2 and TLS 1.3.
 
 **Non-compliant code:**
 
