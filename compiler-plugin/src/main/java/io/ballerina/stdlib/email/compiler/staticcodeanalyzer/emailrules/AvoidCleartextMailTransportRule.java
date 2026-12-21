@@ -35,6 +35,10 @@ import static io.ballerina.stdlib.email.compiler.staticcodeanalyzer.EmailRule.AV
  */
 public class AvoidCleartextMailTransportRule implements EmailClientConfigRule {
 
+    private static final String MESSAGE =
+            "The `%s` never negotiates TLS, so mailbox credentials and messages are sent in plaintext.";
+    private static final String HINT = "Set the `security` of the `%s` to `email:SSL` or `email:START_TLS_ALWAYS`.";
+    private static final String CLIENT_PREFIX = "email:";
     private static final String SECURITY_FIELD = "security";
     private static final String START_TLS_NEVER = "START_TLS_NEVER";
 
@@ -42,7 +46,8 @@ public class AvoidCleartextMailTransportRule implements EmailClientConfigRule {
     public void analyze(EmailClientConfigContext context) {
         Optional<ExpressionNode> security = context.getConfigFieldValue(SECURITY_FIELD);
         if (security.isPresent() && namesEnumMember(security.get(), START_TLS_NEVER)) {
-            context.reportConfigFieldIssue(SECURITY_FIELD, getRuleId());
+            String client = CLIENT_PREFIX + context.getClientTypeName();
+            context.reportConfigFieldIssue(SECURITY_FIELD, getRuleId(), MESSAGE, client, HINT, client);
         }
     }
 
