@@ -23,5 +23,6 @@ module io.ballerina.stdlib.email.testutils {
     requires io.ballerina.stdlib.mime;
     requires java.mail;
     requires io.ballerina.stdlib.email;
+    requires io.ballerina.runtime;
     exports io.ballerina.stdlib.email.testutils;
 }

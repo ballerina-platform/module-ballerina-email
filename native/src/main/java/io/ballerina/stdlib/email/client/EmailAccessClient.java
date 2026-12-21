@@ -18,11 +18,18 @@
 
 package io.ballerina.stdlib.email.client;
 
+import io.ballerina.runtime.api.Environment;
+import io.ballerina.runtime.api.utils.StringUtils;
 import io.ballerina.runtime.api.utils.TypeUtils;
 import io.ballerina.runtime.api.values.BDecimal;
 import io.ballerina.runtime.api.values.BMap;
 import io.ballerina.runtime.api.values.BObject;
 import io.ballerina.runtime.api.values.BString;
+import io.ballerina.runtime.observability.ObserverContext;
+import io.ballerina.stdlib.email.observability.EmailDelivery;
+import io.ballerina.stdlib.email.observability.EmailEventObserver;
+import io.ballerina.stdlib.email.observability.EmailObservabilityConstants;
+import io.ballerina.stdlib.email.observability.EmailTracingUtil;
 import io.ballerina.stdlib.email.util.CommonUtil;
 import io.ballerina.stdlib.email.util.EmailAccessUtil;
 import io.ballerina.stdlib.email.util.EmailConstants;
@@ -64,6 +71,12 @@ public class EmailAccessClient {
      */
     public static Object initPopClientEndpoint(BObject clientEndpoint, BString host, BString username, BString password,
                                                BMap<BString, Object> config) {
+        return initPopClient(clientEndpoint, host, username, password, config,
+                EmailObservabilityConstants.TYPE_CLIENT);
+    }
+
+    private static Object initPopClient(BObject clientEndpoint, BString host, BString username, BString password,
+                                        BMap<BString, Object> config, String type) {
         Properties properties;
         try {
             properties = EmailAccessUtil.getPopProperties(config, host.getValue());
@@ -73,9 +86,14 @@ public class EmailAccessClient {
                     "Error while initializing POP3 client properties: " + e.getMessage());
         }
         Session session = Session.getInstance(properties, null);
+        // Attached only once connected, so a failed reconnect keeps the earlier observer
+        EmailEventObserver observer = EmailEventObserver.attach(null,
+                EmailObservabilityConstants.PROTOCOL_POP3, type, host.getValue(), portOf(config));
         try {
             Store store = session.getStore(EmailConstants.POP_PROTOCOL);
             store.connect(host.getValue(), username.getValue(), password.getValue());
+            observer.attachTo(clientEndpoint);
+            observer.linkState(true);
             clientEndpoint.addNativeData(EmailConstants.PROPS_STORE, store);
             clientEndpoint.addNativeData(EmailConstants.PROPS_HOST.getValue(), host.getValue());
             clientEndpoint.addNativeData(EmailConstants.PROPS_USERNAME.getValue(), username.getValue());
@@ -99,6 +117,38 @@ public class EmailAccessClient {
      */
     public static Object initImapClientEndpoint(BObject clientEndpoint, BString host, BString username,
                                                 BString password, BMap<BString, Object> config) {
+        return initImapClient(clientEndpoint, host, username, password, config,
+                EmailObservabilityConstants.TYPE_CLIENT);
+    }
+
+    /**
+     * Reconnects the client a listener reads through, as a listener client, and closes its earlier connection.
+     */
+    public static Object initListenerClient(BObject clientEndpoint, boolean imap, BString host, BString username,
+                                            BString password, BMap<BString, Object> config) {
+        Object previousStore = clientEndpoint.getNativeData(EmailConstants.PROPS_STORE);
+        Object result = imap ? initImapClient(clientEndpoint, host, username, password, config,
+                EmailObservabilityConstants.TYPE_LISTENER)
+                : initPopClient(clientEndpoint, host, username, password, config,
+                EmailObservabilityConstants.TYPE_LISTENER);
+        if (!(previousStore instanceof Store store)) {
+            return result;
+        }
+        if (previousStore == clientEndpoint.getNativeData(EmailConstants.PROPS_STORE)) {
+            // The reconnect failed and the listener polls through the earlier connection, so it counts as a listener's
+            EmailEventObserver.asListener(clientEndpoint, store.isConnected());
+        } else {
+            try {
+                store.close();
+            } catch (MessagingException e) {
+                log.debug("Error while closing the earlier store of the listener's client : ", e);
+            }
+        }
+        return result;
+    }
+
+    private static Object initImapClient(BObject clientEndpoint, BString host, BString username, BString password,
+                                         BMap<BString, Object> config, String type) {
         Properties properties;
         try {
             properties = EmailAccessUtil.getImapProperties(config, host.getValue());
@@ -108,9 +158,14 @@ public class EmailAccessClient {
                     "Error while initializing IMAP client properties: " + e.getMessage());
         }
         Session session = Session.getInstance(properties, null);
+        // Attached only once connected, so a failed reconnect keeps the earlier observer
+        EmailEventObserver observer = EmailEventObserver.attach(null,
+                EmailObservabilityConstants.PROTOCOL_IMAP, type, host.getValue(), portOf(config));
         try {
             Store store = session.getStore(EmailConstants.IMAP_PROTOCOL);
             store.connect(host.getValue(), username.getValue(), password.getValue());
+            observer.attachTo(clientEndpoint);
+            observer.linkState(true);
             clientEndpoint.addNativeData(EmailConstants.PROPS_STORE, store);
             clientEndpoint.addNativeData(EmailConstants.PROPS_HOST.getValue(), host.getValue());
             clientEndpoint.addNativeData(EmailConstants.PROPS_USERNAME.getValue(), username.getValue());
@@ -130,7 +185,20 @@ public class EmailAccessClient {
      * @param timeout Timeout interval in seconds
      * @return If successful return the received email, otherwise an error
      */
-    public static Object readMessage(BObject clientConnector, BString folderName, BDecimal timeout) {
+    public static Object readMessage(Environment env, BObject clientConnector, BString folderName,
+                                     BDecimal timeout) {
+        ObserverContext observerContext = EmailTracingUtil.startCall(env, EmailEventObserver.of(clientConnector),
+                folderName.getValue());
+        Object message = readMessageWithTimeout(clientConnector, folderName, timeout);
+        EmailTracingUtil.traceReceive(observerContext, message);
+        return message;
+    }
+
+    public static Object pollMessage(BObject clientConnector, String folderName) {
+        return readMessageFromFolder(clientConnector, StringUtils.fromString(folderName));
+    }
+
+    private static Object readMessageWithTimeout(BObject clientConnector, BString folderName, BDecimal timeout) {
         if (timeout.intValue() == 0) {
             return readMessageFromFolder(clientConnector, folderName);
         }
@@ -188,6 +256,8 @@ public class EmailAccessClient {
 
     private static Object readMessageFromFolder(BObject clientConnector, BString folderName) {
         BMap<BString, Object> mapValue = null;
+        EmailEventObserver observer = EmailEventObserver.of(clientConnector);
+        boolean read = false;
         try {
             Store store = (Store) clientConnector.getNativeData(EmailConstants.PROPS_STORE);
             Object folderObj = clientConnector.getNativeData(EmailConstants.PROPS_FOLDER);
@@ -205,6 +275,9 @@ public class EmailAccessClient {
                 Message[] messages = folder.search(UNSEEN_FLAG);
                 if (messages.length > 0) {
                     mapValue = EmailAccessUtil.getMapValue(messages[0]);
+                    EmailDelivery.attach(messages[0], folder, mapValue);
+                    read = true;
+                    observer.received(folderName.getValue(), messages[0]);
                     Flags flags = new Flags();
                     if (EmailConstants.POP_CLIENT.equals(TypeUtils.getType(clientConnector).getName())) {
                         flags.add(Flags.Flag.DELETED);
@@ -212,26 +285,57 @@ public class EmailAccessClient {
                         flags.add(Flags.Flag.SEEN);
                     }
                     folder.setFlags(new int[]{messages[0].getMessageNumber()}, flags, true);
+                    observer.settled(folderName.getValue(), true);
                 }
+                observer.linkState(true);
                 if (log.isDebugEnabled()) {
                     log.debug("Got the messages. Email count = " + messages.length);
                 }
             }
             return mapValue;
         } catch (MessagingException | IOException e) {
+            readFailed(observer, folderName, read, e);
             log.debug("Error while email folder operation : ", e);
             return CommonUtil.getBallerinaError(EmailConstants.ERROR, e.getMessage());
+        } catch (IllegalStateException e) {
+            readFailed(observer, folderName, read, e);
+            throw e;
         }
     }
 
-    public static Object close(BObject clientConnector) {
+    private static void readFailed(EmailEventObserver observer, BString folderName, boolean read, Exception e) {
+        if (read) {
+            observer.settled(folderName.getValue(), false);
+        }
+        observer.failed(e);
+    }
+
+    private static Object portOf(BMap<BString, Object> config) {
+        return config == null ? null : config.get(EmailConstants.PROPS_PORT);
+    }
+
+    public static Object close(Environment env, BObject clientConnector) {
+        EmailTracingUtil.startCall(env, EmailEventObserver.of(clientConnector), null);
+        return closeClient(clientConnector);
+    }
+
+    public static Object closeClient(BObject clientConnector) {
         try {
             Store store = (Store) clientConnector.getNativeData(EmailConstants.PROPS_STORE);
             Folder folder = (Folder) clientConnector.getNativeData(EmailConstants.PROPS_FOLDER);
-            if (folder.isOpen()) {
-                folder.close(false);
+            boolean storeClosed = false;
+            try {
+                if (folder.isOpen()) {
+                    folder.close(false);
+                }
+                store.close();
+                storeClosed = true;
+            } finally {
+                // A store that stays connected after a failed close keeps its link
+                if (storeClosed || !store.isConnected()) {
+                    EmailEventObserver.of(clientConnector).closed();
+                }
             }
-            store.close();
         } catch (MessagingException e) {
             log.debug("Error while closing the client : ", e);
             return CommonUtil.getBallerinaError(EmailConstants.ERROR, e.getMessage());

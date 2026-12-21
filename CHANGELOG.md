@@ -8,6 +8,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Added
 
+- Add event-integration metrics and tracing, with the trace context carried in email headers
+
+### Changed
+
+- Move to Ballerina 2201.14.2 and Java 25
+
+### Fixed
+
+- Close the extra mail store connection a listener opened when it started
 - [Add a message, a hint and metadata to each static code analysis rule, and name the code of each issue with scan tool 1.0.0 or later](https://github.com/ballerina-platform/module-ballerina-email/pull/946)
 
 ## [2.14.2] - 2026-10-16
