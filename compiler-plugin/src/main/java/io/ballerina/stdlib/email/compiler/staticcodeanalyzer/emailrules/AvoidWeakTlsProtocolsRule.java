@@ -21,6 +21,7 @@ package io.ballerina.stdlib.email.compiler.staticcodeanalyzer.emailrules;
 import io.ballerina.compiler.syntax.tree.ExpressionNode;
 import io.ballerina.compiler.syntax.tree.SpecificFieldNode;
 import io.ballerina.stdlib.email.compiler.staticcodeanalyzer.EmailClientConfigContext;
+import io.ballerina.stdlib.email.compiler.staticcodeanalyzer.ScanToolCompatibility;
 
 import java.util.Locale;
 import java.util.Optional;
@@ -40,6 +41,8 @@ import static io.ballerina.stdlib.email.compiler.staticcodeanalyzer.EmailRule.AV
  */
 public class AvoidWeakTlsProtocolsRule implements EmailClientConfigRule {
 
+    private static final String MESSAGE = "`%s` is a withdrawn or broken TLS or SSL protocol version.";
+    private static final String HINT = "Remove `%s` from the allowed versions, and allow only TLS 1.2 or later.";
     private static final String SECURE_SOCKET = "secureSocket";
     private static final String PROTOCOL = "protocol";
     private static final String VERSIONS = "versions";
@@ -57,7 +60,8 @@ public class AvoidWeakTlsProtocolsRule implements EmailClientConfigRule {
                     .map(value -> WEAK_VERSIONS.contains(value.trim().toUpperCase(Locale.ROOT)))
                     .orElse(false);
             if (isWeak) {
-                context.reportIssue(version.location(), getRuleId());
+                String code = ScanToolCompatibility.code(version);
+                context.reportIssue(version.location(), getRuleId(), MESSAGE, code, HINT, code);
             }
         }
     }

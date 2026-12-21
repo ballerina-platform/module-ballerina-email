@@ -18,41 +18,22 @@
 
 package io.ballerina.stdlib.email.compiler.staticcodeanalyzer;
 
-import io.ballerina.scan.Rule;
-
-import static io.ballerina.scan.RuleKind.VULNERABILITY;
-import static io.ballerina.stdlib.email.compiler.staticcodeanalyzer.RuleFactory.createRule;
-
+/**
+ * Identifies the static code rules of the Ballerina email package, which are defined in {@code rules.json}.
+ */
 public enum EmailRule {
-    AVOID_UNVERIFIED_SERVER_HOSTNAMES(createRule(1,
-            "An email client connects over TLS without verifying the server hostname.", VULNERABILITY)),
-    AVOID_CLEARTEXT_MAIL_TRANSPORT(createRule(2,
-            "An email client is configured to never negotiate TLS, so mailbox credentials and messages are sent " +
-                    "in plaintext.", VULNERABILITY)),
-    AVOID_OPPORTUNISTIC_MAIL_TRANSPORT(createRule(3,
-            "An email client falls back to plaintext whenever the mail server does not advertise STARTTLS.",
-            VULNERABILITY)),
-    AVOID_WEAK_TLS_PROTOCOLS(createRule(4,
-            "An email client names a withdrawn or broken TLS or SSL protocol version as an allowed protocol.",
-            VULNERABILITY));
+    AVOID_UNVERIFIED_SERVER_HOSTNAMES(1),
+    AVOID_CLEARTEXT_MAIL_TRANSPORT(2),
+    AVOID_OPPORTUNISTIC_MAIL_TRANSPORT(3),
+    AVOID_WEAK_TLS_PROTOCOLS(4);
 
-    private final Rule rule;
+    private final int id;
 
-    EmailRule(Rule rule) {
-        this.rule = rule;
+    EmailRule(int id) {
+        this.id = id;
     }
 
     public int getId() {
-        return this.rule.numericId();
-    }
-
-    public String getDescription() {
-        return this.rule.description();
-    }
-
-    @Override
-    public String toString() {
-        return "{\"id\":" + this.getId() + ", \"kind\":\"" + this.rule.kind() + "\"," +
-                " \"description\" : \"" + this.rule.description() + "\"}";
+        return this.id;
     }
 }
