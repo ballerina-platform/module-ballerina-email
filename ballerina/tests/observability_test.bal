@@ -436,9 +436,11 @@ function testObservedSendFailures() returns error? {
     test:assertEquals(obsEventCount(failedSend), failedBefore + 1, "a send that built no email was counted");
 }
 
-// A listener without a service skips the emails it reads, and fails its polls once the server is gone
-@test:Config {groups: [OBS_GROUP], dependsOn: [testObservedListener, testObservedSendAndImapReceiveSpans,
-    testObservedPopReceiveSpan, testObservedListenerHandlerSpan, testObservedSendFailures]}
+// A listener without a service skips the emails it reads, and fails its polls once the server is gone.
+// It runs after the span tests, so it is left out with them on GraalVM.
+@test:Config {groups: [OBS_GROUP, OBS_SPAN_GROUP], dependsOn: [testObservedListener,
+    testObservedSendAndImapReceiveSpans, testObservedPopReceiveSpan, testObservedListenerHandlerSpan,
+    testObservedSendFailures]}
 function testObservedFailures() returns error? {
     // A send to a server that is not there fails
     map<string> failedSend = obsEventTags("smtp", "client", OBS_CLOSED_PORT, "published", "failure", ());
@@ -515,7 +517,8 @@ function testObservedFailures() returns error? {
 function obsFailedPolls() returns observe:Metric[] =>
     obsFindMetrics("event_internal_operation_duration_seconds", obsPollTags("Error"));
 
-@test:Config {groups: [OBS_GROUP], dependsOn: [testObservedFailures]}
+// It runs after testObservedFailures, so it is left out with it on GraalVM
+@test:Config {groups: [OBS_GROUP, OBS_SPAN_GROUP], dependsOn: [testObservedFailures]}
 function testEventMetricsCarryOnlyDesignTags() {
     int checked = 0;
     foreach observe:Metric metric in observe:getAllMetrics() {
